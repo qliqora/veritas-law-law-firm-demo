@@ -1,0 +1,1622 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>VERITAS·LAW — Law Firm Demo</title>
+    <meta name="description" content="Veritas Law — a demo law firm website modelled on top-tier firm sites: practice areas, attorney directory, results, insights and a free consultation intake form." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --ink:#0e0e11;
+        --ink-2:#17171c;
+        --ink-3:#22222a;
+        --paper:#ffffff;
+        --paper-2:#f6f4ef;
+        --line:#e3dfd6;
+        --line-dark:#2b2b33;
+        --text:#1b1b21;
+        --muted:#5b5b64;
+        --on-dark:#f2f0eb;
+        --on-dark-muted:#b9b6ae;
+        --accent:#bc4413;
+        --accent-dark:#9c360d;
+        --accent-soft:#f3e3d9;
+        --accent-label:#e58a54;
+        --serif:"Newsreader",Georgia,"Times New Roman",serif;
+        --sans:"Public Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+        --maxw:1200px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --paper:#15151a;
+          --paper-2:#101014;
+          --line:#2b2b33;
+          --text:#edeae4;
+          --muted:#a9a7b0;
+          --accent-soft:#33200f;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+      img{max-width:100%;display:block}
+      a{color:inherit}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font-family:inherit}
+      button,select,summary{cursor:pointer}
+      :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+      .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+      .label{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+      .label.on-dark{color:var(--accent-label)}
+      h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;margin:0}
+      h2{font-size:clamp(1.9rem,4.5vw,2.9rem);letter-spacing:-.01em}
+      h3{font-size:1.35rem}
+      .sec-head{max-width:720px;margin-bottom:34px}
+      .sec-head p{color:var(--muted);margin:12px 0 0;font-size:1.02rem}
+      section{padding:76px 0}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:3px;border:1px solid transparent;font-weight:600;font-size:.95rem;text-decoration:none;transition:background .18s ease,border-color .18s ease,color .18s ease}
+      .btn-accent{background:var(--accent);color:#fff}
+      .btn-accent:hover{background:var(--accent-dark)}
+      .btn-ghost-light{background:transparent;color:var(--on-dark);border-color:#4a4a55}
+      .btn-ghost-light:hover{border-color:var(--on-dark)}
+      .btn-dark{background:var(--ink);color:#fff}
+      @media (prefers-color-scheme: dark){.btn-dark{background:#ece8e0;color:#141419}}
+      .btn-dark:hover{opacity:.88}
+      .btn-line{background:transparent;color:var(--text);border-color:var(--line)}
+      .btn-line:hover{border-color:var(--text)}
+
+      /* Utility bar */
+      .util{background:#08080a;color:var(--on-dark-muted);font-size:.8rem}
+      .util .wrap{display:flex;align-items:center;gap:18px;min-height:38px;flex-wrap:wrap}
+      .util a{color:var(--on-dark);text-decoration:none;font-weight:600}
+      .util .spacer{flex:1}
+      .util .hide-sm{display:inline}
+      @media (max-width:640px){.util .hide-sm{display:none}}
+
+      /* Header */
+      header.site{position:sticky;top:0;z-index:60;background:var(--ink);color:var(--on-dark);border-bottom:1px solid var(--line-dark)}
+      .nav{display:flex;align-items:center;gap:26px;min-height:68px}
+      .wordmark{font-family:var(--serif);font-size:1.45rem;letter-spacing:.06em;text-decoration:none;color:var(--on-dark);white-space:nowrap}
+      .wordmark b{color:var(--accent-label);font-weight:500}
+      .wordmark small{display:block;font-family:var(--sans);font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--on-dark-muted);margin-top:-2px}
+      nav.main{display:flex;gap:4px;margin-left:auto}
+      nav.main a{color:var(--on-dark);text-decoration:none;font-size:.92rem;font-weight:500;padding:10px 12px;border-radius:3px;min-height:44px;display:inline-flex;align-items:center}
+      nav.main a:hover{background:var(--ink-3)}
+      .nav-actions{display:flex;align-items:center;gap:10px;margin-left:6px}
+      .icon-btn{background:transparent;border:1px solid var(--line-dark);color:var(--on-dark);border-radius:3px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+      .icon-btn:hover{border-color:var(--on-dark-muted)}
+      .nav .btn{min-height:44px;padding:10px 18px}
+      .burger{display:none}
+      @media (max-width:900px){
+        nav.main{display:none}
+        .burger{display:inline-flex}
+        .nav .btn.consult{display:none}
+        .nav{gap:10px}
+        .nav-actions{gap:6px;margin-left:auto}
+        .wordmark{font-size:1.18rem}
+        .wordmark small{font-size:.5rem;letter-spacing:.22em}
+        .icon-btn{min-width:40px;min-height:40px}
+      }
+      @media (max-width:480px){
+        header.site .wrap{padding:0 12px}
+        .nav{gap:8px;min-height:60px}
+        .wordmark{font-size:1.05rem;letter-spacing:.04em}
+        .wordmark small{display:none}
+        .nav-actions{gap:5px}
+        .icon-btn{min-width:38px;min-height:38px}
+        .chat-fab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:54px;height:54px}
+        .chat-panel{right:14px;bottom:calc(80px + env(safe-area-inset-bottom))}
+        .shortcut-strip{top:60px}
+      }
+      .mobile-menu{display:none;background:var(--ink);border-top:1px solid var(--line-dark);padding:10px 20px 20px}
+      .mobile-menu.open{display:block}
+      .mobile-menu a{display:flex;align-items:center;min-height:48px;color:var(--on-dark);text-decoration:none;font-size:1rem;border-bottom:1px solid var(--line-dark)}
+      .mobile-menu a:last-of-type{border-bottom:none}
+      .mobile-menu .btn{width:100%;margin-top:12px}
+
+      /* Shortcut strip — swipeable section chips under the header (Home) */
+      .shortcut-strip{background:var(--ink-2);border-bottom:1px solid var(--line-dark);position:sticky;top:68px;z-index:55}
+      .sc-track{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:var(--maxw);margin:0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .sc-track::-webkit-scrollbar{display:none}
+      .sc-chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:7px 14px;border-radius:999px;border:1px solid #3a3a44;background:#101014;color:var(--on-dark);font-size:.82rem;font-weight:600;text-decoration:none;white-space:nowrap}
+      .sc-chip:hover{border-color:var(--accent-label);color:#fff}
+      .sc-chip.nav-active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+      /* Search overlay */
+      .search-overlay{position:fixed;inset:0;background:rgba(8,8,10,.97);z-index:90;display:none;color:var(--on-dark)}
+      .search-overlay.open{display:block;overflow-y:auto}
+      .search-box{max-width:760px;margin:0 auto;padding:90px 20px 60px}
+      .search-box .row{display:flex;gap:10px;align-items:center}
+      .search-box input{flex:1;background:transparent;border:none;border-bottom:2px solid #3d3d47;color:var(--on-dark);font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.2rem);padding:10px 2px;min-height:56px}
+      .search-box input:focus{outline:none;border-bottom-color:var(--accent-label)}
+      .search-results{margin-top:34px;display:grid;gap:6px}
+      .search-results a{display:block;padding:14px 16px;border:1px solid var(--line-dark);border-radius:4px;text-decoration:none;color:var(--on-dark)}
+      .search-results a:hover{border-color:var(--accent-label)}
+      .search-results .kind{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-label);font-weight:700}
+      .search-results .ttl{font-family:var(--serif);font-size:1.15rem;display:block;margin-top:2px}
+      .search-empty{color:var(--on-dark-muted);padding:16px 2px}
+
+      /* Hero */
+      .hero{position:relative;background:var(--ink);color:var(--on-dark);overflow:hidden}
+      .hero-scales{position:absolute;top:50%;right:0;transform:translateY(-50%);width:min(740px,94vw);color:#f2a65e;opacity:.38;pointer-events:none}
+      @media (max-width:700px){.hero-scales{right:50%;transform:translate(50%,-50%);opacity:.28;width:min(480px,92vw)}}
+      .hero-inner{position:relative;padding:96px 0 84px;max-width:760px}
+      .hero h1{font-size:clamp(2.5rem,6.5vw,4.3rem);font-weight:400;letter-spacing:-.01em}
+      .hero h1 em{font-style:italic;color:var(--accent-label)}
+      .hero p.lede{font-size:1.13rem;color:#d9d6cf;max-width:600px;margin:22px 0 32px}
+      .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+      .hero-stats{display:flex;gap:0;flex-wrap:wrap;margin-top:56px;border-top:1px solid #34343e;max-width:680px}
+      .hero-stats div{padding:18px 26px 4px 0;margin-right:26px}
+      .hero-stats .num{font-family:var(--serif);font-size:1.9rem;display:block;line-height:1}
+      .hero-stats .cap{font-size:.78rem;color:var(--on-dark-muted);letter-spacing:.04em}
+
+      /* Trust strip */
+      .trust{background:var(--ink-2);color:var(--on-dark);border-top:1px solid var(--line-dark)}
+      .trust .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+      .trust figure{margin:0;padding:26px 28px;border-left:1px solid var(--line-dark)}
+      .trust figure:first-child{border-left:none;padding-left:0}
+      .trust .src{font-weight:700;font-size:.95rem}
+      .trust .what{color:var(--on-dark-muted);font-size:.88rem;display:block;margin-top:3px}
+      @media (max-width:820px){.trust .wrap{grid-template-columns:1fr}.trust figure{border-left:none;padding-left:0;border-top:1px solid var(--line-dark)}.trust figure:first-child{border-top:none}}
+
+      /* Practice areas */
+      .practice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      @media (max-width:960px){.practice-grid{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:600px){.practice-grid{grid-template-columns:1fr}}
+      .pcard{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:26px;text-align:left;width:100%;color:var(--text);display:flex;flex-direction:column;gap:8px;min-height:44px;transition:border-color .18s ease,box-shadow .18s ease}
+      .pcard:hover{border-color:var(--accent)}
+      .pcard.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+      .pcard .num{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:1rem}
+      .pcard h3{font-size:1.3rem}
+      .pcard p{margin:0;color:var(--muted);font-size:.93rem}
+      .pcard .go{margin-top:auto;padding-top:10px;font-weight:600;font-size:.88rem;color:var(--accent)}
+      .practice-detail{margin-top:18px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);padding:30px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
+      @media (max-width:760px){.practice-detail{grid-template-columns:1fr}}
+      .practice-detail h3{font-size:1.6rem;margin-bottom:8px}
+      .practice-detail p{color:var(--muted);margin:0 0 14px}
+      .practice-detail ul{margin:0;padding-left:18px;color:var(--text)}
+      .practice-detail li{margin:5px 0}
+      .key-contact{border-left:3px solid var(--accent);padding-left:18px}
+      .key-contact .kc-name{font-family:var(--serif);font-size:1.25rem}
+      .key-contact a{color:var(--accent);font-weight:600;text-decoration:none}
+      .key-contact a:hover{text-decoration:underline}
+
+      /* About */
+      .about{background:var(--paper-2)}
+      .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+      @media (max-width:820px){.about-grid{grid-template-columns:1fr}}
+      .about-grid p{color:var(--muted);margin:0 0 16px}
+      .why-list{display:grid;gap:0}
+      .why-item{padding:18px 0;border-top:1px solid var(--line)}
+      .why-item:first-child{border-top:none;padding-top:0}
+      .why-item h3{font-size:1.15rem;margin-bottom:4px}
+      .why-item p{margin:0;font-size:.94rem}
+
+      /* Attorneys */
+      .att-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+      .att-tools .search-wrap{flex:1;min-width:220px;position:relative}
+      .att-tools input[type="search"]{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--text);font-size:.95rem}
+      .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+      .chip{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--text);font-size:.86rem;font-weight:600}
+      .chip:hover{border-color:var(--accent)}
+      .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+      @media (prefers-color-scheme: dark){.chip.active{background:#ece8e0;color:#141419;border-color:#ece8e0}}
+      .att-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+      @media (max-width:1020px){.att-grid{grid-template-columns:repeat(3,1fr)}}
+      @media (max-width:760px){.att-grid{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:460px){.att-grid{grid-template-columns:1fr}}
+      .acard{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper);text-align:left;padding:0;width:100%;color:var(--text);display:block}
+      .acard:hover{border-color:var(--accent)}
+      .acard .mono{height:170px;background:linear-gradient(160deg,var(--ink-3),var(--ink));display:flex;align-items:center;justify-content:center}
+      .acard .mono span{font-family:var(--serif);font-size:3rem;color:var(--accent-label);letter-spacing:.05em}
+      .acard .body{padding:18px}
+      .acard h3{font-size:1.18rem}
+      .acard .role{font-size:.85rem;color:var(--accent);font-weight:600}
+      .acard .meta{font-size:.85rem;color:var(--muted);margin-top:4px}
+      .no-results{color:var(--muted);padding:22px 0;display:none}
+
+      /* Results */
+      .results{background:var(--ink);color:var(--on-dark)}
+      .results .sec-head p{color:var(--on-dark-muted)}
+      .res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+      @media (max-width:760px){.res-grid{grid-template-columns:1fr}}
+      .res-card{border:1px solid var(--line-dark);border-radius:6px;padding:28px;background:var(--ink-2)}
+      .res-card .amt{font-family:var(--serif);font-size:2.4rem;line-height:1;color:#fff}
+      .res-card .what{margin:10px 0 6px;font-size:1rem}
+      .res-card .area{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-label);font-weight:700}
+      .res-note{color:var(--on-dark-muted);font-size:.85rem;margin-top:22px}
+
+      /* Testimonials */
+      .quote-box{max-width:820px}
+      .quote-box blockquote{margin:0;font-family:var(--serif);font-size:clamp(1.4rem,3.2vw,2rem);line-height:1.35;font-weight:400}
+      .quote-box figcaption{margin-top:18px;color:var(--muted);font-size:.92rem}
+      .quote-box figcaption b{color:var(--text)}
+      .quote-nav{display:flex;gap:10px;margin-top:26px;align-items:center}
+      .quote-nav .dots{display:flex;gap:7px;margin-left:6px}
+      .dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--muted);background:transparent;padding:0;min-height:10px}
+      .dot.active{background:var(--accent);border-color:var(--accent)}
+
+      /* Insights */
+      .insights{background:var(--paper-2)}
+      .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+      .tab{min-height:42px;padding:9px 18px;border-radius:3px;border:1px solid var(--line);background:var(--paper);color:var(--text);font-weight:600;font-size:.88rem}
+      .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+      .ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      @media (max-width:960px){.ins-grid{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:600px){.ins-grid{grid-template-columns:1fr}}
+      .icard{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px}
+      .icard .kind{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+      .icard h3{font-size:1.25rem;line-height:1.3}
+      .icard p{margin:0;color:var(--muted);font-size:.92rem}
+      .icard .date{margin-top:auto;padding-top:8px;font-size:.82rem;color:var(--muted)}
+
+      /* FAQ */
+      .faq-list{max-width:820px;border-top:1px solid var(--line)}
+      .faq-item{border-bottom:1px solid var(--line)}
+      .faq-item summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 4px;min-height:56px;font-family:var(--serif);font-size:1.15rem}
+      .faq-item summary::-webkit-details-marker{display:none}
+      .faq-item summary .plus{font-family:var(--sans);color:var(--accent);font-size:1.3rem;line-height:1}
+      .faq-item .ans{padding:0 4px 22px;color:var(--muted);max-width:680px}
+      .faq-item .ans p{margin:0}
+
+      /* Locations */
+      .loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      @media (max-width:860px){.loc-grid{grid-template-columns:1fr}}
+      .loc-card{border:1px solid var(--line);border-radius:6px;padding:26px;background:var(--paper)}
+      .loc-card h3{font-size:1.4rem;margin-bottom:6px}
+      .loc-card address{font-style:normal;color:var(--muted);margin-bottom:12px}
+      .loc-card .row{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;padding:7px 0;border-top:1px solid var(--line)}
+      .loc-card .row span:first-child{color:var(--muted)}
+      .loc-card a{color:var(--accent);font-weight:600;text-decoration:none}
+
+      /* Consultation form */
+      .consult{background:var(--ink);color:var(--on-dark)}
+      .consult-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:start}
+      @media (max-width:880px){.consult-grid{grid-template-columns:1fr}}
+      .consult .sec-head p{color:var(--on-dark-muted)}
+      .consult-points{display:grid;gap:16px;margin-top:8px}
+      .consult-points div{display:flex;gap:12px;align-items:flex-start}
+      .consult-points .tick{color:var(--accent-label);font-weight:700}
+      .consult-points p{margin:0;color:#d9d6cf;font-size:.96rem}
+      .consult-points b{color:#fff}
+      form.intake{background:var(--paper);color:var(--text);border-radius:8px;padding:30px}
+      form.intake h3{font-size:1.45rem;margin-bottom:4px}
+      form.intake .sub{color:var(--muted);font-size:.9rem;margin:0 0 20px}
+      .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:560px){.frow{grid-template-columns:1fr}}
+      .field{margin-bottom:14px}
+      .field label{display:block;font-size:.83rem;font-weight:600;margin-bottom:6px}
+      .field input,.field select,.field textarea{width:100%;min-height:48px;padding:11px 13px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--text);font-size:.95rem}
+      .field textarea{min-height:110px;resize:vertical}
+      .field .err{display:none;color:#b3261e;font-size:.8rem;margin-top:5px}
+      .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#b3261e}
+      .field.invalid .err{display:block}
+      .form-note{font-size:.8rem;color:var(--muted);margin:12px 0 0}
+      .form-success{display:none;background:var(--paper);color:var(--text);border-radius:8px;padding:36px 30px;text-align:left}
+      .form-success .big{font-family:var(--serif);font-size:1.7rem;margin:8px 0}
+      .form-success p{color:var(--muted)}
+      .form-success .ref{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);font-weight:700;padding:6px 12px;border-radius:4px;margin:8px 0 16px}
+      @media (prefers-color-scheme: dark){.form-success .ref{color:var(--accent-label)}}
+
+      /* Footer */
+      footer.site{background:#08080a;color:var(--on-dark-muted);padding:64px 0 34px;font-size:.92rem}
+      .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:36px}
+      @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+      @media (max-width:540px){.foot-grid{grid-template-columns:1fr}}
+      footer.site h4{color:var(--on-dark);font-family:var(--sans);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
+      footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+      footer.site ul a{color:var(--on-dark-muted);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+      footer.site ul a:hover{color:var(--on-dark)}
+      .subscribe-row{display:flex;gap:8px;margin-top:6px}
+      .subscribe-row input{flex:1;min-height:46px;padding:10px 13px;border-radius:4px;border:1px solid var(--line-dark);background:var(--ink-2);color:var(--on-dark);font-size:.92rem}
+      .subscribe-row .btn{min-height:46px;padding:10px 18px}
+      .sub-msg{font-size:.85rem;margin-top:10px;color:var(--accent-label);display:none}
+      .foot-bottom{border-top:1px solid var(--line-dark);margin-top:44px;padding-top:22px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;font-size:.82rem}
+      .refs{font-size:.8rem;margin-top:14px;line-height:1.7}
+      .refs a{color:var(--on-dark-muted)}
+
+      /* Modal */
+      .modal-back{position:fixed;inset:0;background:rgba(8,8,10,.7);z-index:80;display:none;align-items:flex-end;justify-content:center}
+      .modal-back.open{display:flex}
+      .modal{background:var(--paper);color:var(--text);width:100%;max-width:640px;max-height:88vh;overflow-y:auto;border-radius:10px 10px 0 0;padding:34px 30px 40px}
+      @media (min-width:700px){.modal-back{align-items:center}.modal{border-radius:10px}}
+      .modal .mono-lg{width:84px;height:84px;border-radius:6px;background:linear-gradient(160deg,var(--ink-3),var(--ink));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.9rem;color:var(--accent-label);margin-bottom:18px}
+      .modal h3{font-size:1.8rem}
+      .modal .role{color:var(--accent);font-weight:600;margin:2px 0 14px}
+      .modal p{color:var(--muted)}
+      .modal ul{padding-left:18px;color:var(--text)}
+      .modal .contact-rows{display:grid;gap:6px;margin:18px 0}
+      .modal .contact-rows a{color:var(--accent);font-weight:600;text-decoration:none}
+      .modal-close{float:right}
+
+      .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--on-dark);border:1px solid var(--line-dark);padding:13px 20px;border-radius:6px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:120;max-width:92vw;text-align:center}
+      @media (prefers-color-scheme: dark){.toast{background:#ece8e0;color:#141419}}
+      .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+      /* Multi-page views */
+      .page{display:none}
+      .page.active{display:block}
+      .page-flex.active{display:flex;flex-direction:column}
+      nav.main a.nav-active{color:var(--accent-label)}
+      .mobile-menu a.nav-active{color:var(--accent-label)}
+
+      /* Home hub + closing band */
+      .hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      @media (max-width:960px){.hub-grid{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:600px){.hub-grid{grid-template-columns:1fr}}
+      .hub-card{border:1px solid var(--line);border-radius:6px;padding:26px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+      .hub-card:hover{border-color:var(--accent)}
+      .hub-card .hub-num{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:1rem}
+      .hub-card h3{font-size:1.3rem}
+      .hub-card p{margin:0;color:var(--muted);font-size:.93rem}
+      .hub-card .hub-go{margin-top:auto;padding-top:10px;font-weight:600;font-size:.88rem;color:var(--accent)}
+      .home-close{background:var(--ink);color:var(--on-dark)}
+      .home-close .sec-head{margin-bottom:0;max-width:760px}
+      .home-close .sec-head p{color:var(--on-dark-muted)}
+      .home-close .points{display:grid;gap:10px;margin:22px 0 30px;max-width:680px}
+      .home-close .points p{margin:0;color:#d9d6cf;font-size:.97rem}
+      .home-close .points b{color:#fff}
+
+      /* Service page */
+      .svc-plain{font-family:var(--serif);font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.4;color:var(--muted);max-width:660px;margin:14px 0 4px}
+      .svc-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:38px;margin-top:28px;align-items:start}
+      @media (max-width:760px){.svc-grid{grid-template-columns:1fr}}
+      .svc-grid h3{font-size:1.3rem;margin:28px 0 8px}
+      .svc-grid h3:first-child{margin-top:0}
+      .svc-grid p{color:var(--muted);margin:0}
+      .svc-grid ul{margin:0;padding-left:18px}
+      .svc-grid li{margin:6px 0}
+      .svc-back{margin-bottom:28px}
+      .svc-side{border:1px solid var(--line);border-radius:6px;background:var(--paper-2);padding:26px}
+      .svc-side .kc-name{font-family:var(--serif);font-size:1.3rem;margin:4px 0 2px}
+      .svc-side a{color:var(--accent);font-weight:600;text-decoration:none}
+      .svc-side a:hover{text-decoration:underline}
+
+      /* Hero quote */
+      .hero-quote{margin:30px 0 34px;max-width:620px}
+      .hero-quote .qmark{font-family:var(--serif);font-size:3.2rem;line-height:.4;color:var(--accent-label);display:block;margin-bottom:16px}
+      .hero-quote blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,2.8vw,1.8rem);line-height:1.35}
+      .hero-quote figcaption{margin-top:10px;font-size:.85rem;color:var(--on-dark-muted);letter-spacing:.03em}
+      /* Scales (tarazu) mark on every button */
+      .btn::before,.chip::before,.tab::before,.chat-chip::before,.sc-chip::before{content:"";width:14px;height:14px;flex:none;background-color:currentColor;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='2.4' r='1.3' fill='black' stroke='none'/%3E%3Cpath d='M12 3.7 V5'/%3E%3Cpath d='M3.2 5.4 H20.8'/%3E%3Cpath d='M12 5.4 V18'/%3E%3Cpath d='M3.2 5.4 L1.8 10.6 M3.2 5.4 L4.6 10.6'/%3E%3Cpath d='M20.8 5.4 L19.4 10.6 M20.8 5.4 L22.2 10.6'/%3E%3Cpath d='M1.1 10.6 H5.3 M1.1 10.6 Q3.2 13 5.3 10.6'/%3E%3Cpath d='M18.7 10.6 H22.9 M18.7 10.6 Q20.8 13 22.9 10.6'/%3E%3Cpath d='M9.9 18 H14.1 L15 20.4 H9 Z'/%3E%3Cpath d='M7.8 21.8 H16.2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='2.4' r='1.3' fill='black' stroke='none'/%3E%3Cpath d='M12 3.7 V5'/%3E%3Cpath d='M3.2 5.4 H20.8'/%3E%3Cpath d='M12 5.4 V18'/%3E%3Cpath d='M3.2 5.4 L1.8 10.6 M3.2 5.4 L4.6 10.6'/%3E%3Cpath d='M20.8 5.4 L19.4 10.6 M20.8 5.4 L22.2 10.6'/%3E%3Cpath d='M1.1 10.6 H5.3 M1.1 10.6 Q3.2 13 5.3 10.6'/%3E%3Cpath d='M18.7 10.6 H22.9 M18.7 10.6 Q20.8 13 22.9 10.6'/%3E%3Cpath d='M9.9 18 H14.1 L15 20.4 H9 Z'/%3E%3Cpath d='M7.8 21.8 H16.2'/%3E%3C/svg%3E");-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain}
+      .sc-chip::before{width:12px;height:12px}
+      .chip,.tab{display:inline-flex;align-items:center;gap:7px}
+      .chat-chip{display:inline-flex;align-items:center;gap:6px}
+      .chat-chip::before{width:11px;height:11px}
+
+      /* Scales motif behind practice-area cards */
+      .pcard{position:relative;overflow:hidden}
+      .pcard>*{position:relative;z-index:1}
+      .pcard::after{content:"";position:absolute;right:-6px;bottom:-8px;width:190px;height:177px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 560' fill='none' stroke='%23bc4413' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='300' cy='52' r='16'/%3E%3Cpath d='M300 68 V96'/%3E%3Cpath d='M84 108 H516'/%3E%3Cpath d='M300 96 V430'/%3E%3Cpath d='M84 108 L40 236 M84 108 L128 236'/%3E%3Cpath d='M516 108 L472 236 M516 108 L560 236'/%3E%3Cpath d='M28 236 H140 M28 236 Q84 288 140 236'/%3E%3Cpath d='M460 236 H572 M460 236 Q516 288 572 236'/%3E%3Cpath d='M262 430 H338 L356 478 H244 Z'/%3E%3Cpath d='M224 506 H376'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.2;pointer-events:none}
+      /* Large bright scales motif — recurring background across pages */
+      .home-close,.results,.consult{position:relative;overflow:hidden}
+      .home-close::before,.results::before,.consult::before{content:"";position:absolute;top:50%;right:8px;transform:translateY(-50%);width:min(540px,86vw);height:min(504px,80vw);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 560' fill='none' stroke='%23f2a65e' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='300' cy='52' r='16'/%3E%3Cpath d='M300 68 V96'/%3E%3Cpath d='M84 108 H516'/%3E%3Cpath d='M300 96 V430'/%3E%3Cpath d='M84 108 L40 236 M84 108 L128 236 M84 108 V232'/%3E%3Cpath d='M516 108 L472 236 M516 108 L560 236 M516 108 V232'/%3E%3Cpath d='M28 236 H140 M28 236 Q84 288 140 236'/%3E%3Cpath d='M460 236 H572 M460 236 Q516 288 572 236'/%3E%3Cpath d='M262 430 H338 L356 478 H244 Z'/%3E%3Cpath d='M224 506 H376'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.24;pointer-events:none}
+      .home-close .wrap,.results .wrap,.consult .wrap{position:relative;z-index:1}
+      #practice{position:relative;overflow:hidden}
+      #practice::before{content:"";position:absolute;top:6px;right:0;width:min(600px,90vw);height:min(560px,84vw);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 560' fill='none' stroke='%23bc4413' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='300' cy='52' r='16'/%3E%3Cpath d='M300 68 V96'/%3E%3Cpath d='M84 108 H516'/%3E%3Cpath d='M300 96 V430'/%3E%3Cpath d='M84 108 L40 236 M84 108 L128 236 M84 108 V232'/%3E%3Cpath d='M516 108 L472 236 M516 108 L560 236 M516 108 V232'/%3E%3Cpath d='M28 236 H140 M28 236 Q84 288 140 236'/%3E%3Cpath d='M460 236 H572 M460 236 Q516 288 572 236'/%3E%3Cpath d='M262 430 H338 L356 478 H244 Z'/%3E%3Cpath d='M224 506 H376'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.11;pointer-events:none}
+      #practice .wrap{position:relative;z-index:1}
+      .hub{position:relative;overflow:hidden}
+      .hub::before{content:"";position:absolute;top:50%;left:0;transform:translateY(-50%);width:min(540px,88vw);height:min(504px,82vw);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 560' fill='none' stroke='%23bc4413' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='300' cy='52' r='16'/%3E%3Cpath d='M300 68 V96'/%3E%3Cpath d='M84 108 H516'/%3E%3Cpath d='M300 96 V430'/%3E%3Cpath d='M84 108 L40 236 M84 108 L128 236 M84 108 V232'/%3E%3Cpath d='M516 108 L472 236 M516 108 L560 236 M516 108 V232'/%3E%3Cpath d='M28 236 H140 M28 236 Q84 288 140 236'/%3E%3Cpath d='M460 236 H572 M460 236 Q516 288 572 236'/%3E%3Cpath d='M262 430 H338 L356 478 H244 Z'/%3E%3Cpath d='M224 506 H376'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.09;pointer-events:none}
+      .hub .wrap{position:relative;z-index:1}
+      footer.site{position:relative;overflow:hidden}
+      footer.site::before{content:"";position:absolute;right:0;bottom:0;width:min(430px,82vw);height:min(402px,77vw);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 560' fill='none' stroke='%23f2a65e' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='300' cy='52' r='16'/%3E%3Cpath d='M300 68 V96'/%3E%3Cpath d='M84 108 H516'/%3E%3Cpath d='M300 96 V430'/%3E%3Cpath d='M84 108 L40 236 M84 108 L128 236 M84 108 V232'/%3E%3Cpath d='M516 108 L472 236 M516 108 L560 236 M516 108 V232'/%3E%3Cpath d='M28 236 H140 M28 236 Q84 288 140 236'/%3E%3Cpath d='M460 236 H572 M460 236 Q516 288 572 236'/%3E%3Cpath d='M262 430 H338 L356 478 H244 Z'/%3E%3Cpath d='M224 506 H376'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.15;pointer-events:none}
+      footer.site .wrap{position:relative;z-index:1}
+      /* Hero emblem — full scales symbol above the headline */
+      .hero-emblem{width:122px;height:114px;margin:-22px 0 28px;filter:drop-shadow(0 0 20px rgba(242,166,94,.4))}
+      .hero-emblem svg{width:100%;height:100%;display:block}
+      @media (max-width:700px){.hero-emblem{width:104px;height:97px;margin:-16px 0 24px}}
+
+      /* Entrance gate — scales of justice */
+      body.gated{overflow:hidden}
+      .gate{position:fixed;inset:0;z-index:300}
+      .gate-panel{position:absolute;top:0;bottom:0;width:50.5%;z-index:0;background:#0a0a0d;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+      .gate-panel.left{left:0;border-right:1px solid #2b2b33}
+      .gate-panel.right{right:0}
+      .gate.open .gate-panel.left{transform:translateX(-103%)}
+      .gate.open .gate-panel.right{transform:translateX(103%)}
+      .gate-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2;transition:opacity .35s ease;width:max-content;max-width:92vw}
+      .gate.open .gate-center{opacity:0;pointer-events:none}
+      .gate-word{font-family:var(--serif);font-size:clamp(1.6rem,5vw,2.3rem);letter-spacing:.08em;color:var(--on-dark)}
+      .gate-word b{color:var(--accent-label);font-weight:500}
+      .gate-sub{color:var(--on-dark-muted);font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;margin:8px 0 26px}
+      .gate-btn{width:96px;height:96px;border-radius:50%;border:1px solid var(--accent);background:#101014;color:var(--accent-label);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(188,68,19,.15),0 0 26px rgba(188,68,19,.35);cursor:pointer;padding:0}
+      .gate-btn:hover{background:#1a130d}
+      .gate-enter{display:block;margin-top:14px;color:var(--on-dark-muted);font-size:.76rem;letter-spacing:.22em;text-transform:uppercase}
+      .gate.gone{display:none}
+      @media (prefers-reduced-motion: reduce){.gate-panel{transition:none}}
+
+      /* Floating chatbot */
+      .chat-fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:58px;height:58px;border-radius:50%;border:1px solid var(--accent);background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 3px rgba(188,68,19,.25),0 0 20px rgba(188,68,19,.45),0 10px 24px rgba(0,0,0,.35);padding:0;animation:chatBob 3.4s ease-in-out infinite}
+      .chat-fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(229,138,84,.55);animation:chatPulse 2.6s ease-out infinite;pointer-events:none}
+      @keyframes chatBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+      @keyframes chatPulse{0%{transform:scale(.86);opacity:.9}70%{transform:scale(1.28);opacity:0}100%{transform:scale(1.28);opacity:0}}
+      .chat-fab:hover{background:var(--ink-3)}
+      .chat-panel{position:fixed;right:20px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:150;width:min(350px,calc(100vw - 32px));max-height:min(540px,72vh);background:var(--paper);color:var(--text);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden}
+      .chat-panel.open{display:flex}
+      .chat-head{background:var(--ink);color:var(--on-dark);padding:14px 16px;display:flex;align-items:center;gap:10px}
+      .chat-head .t{font-family:var(--serif);font-size:1.05rem}
+      .chat-head .s{font-size:.75rem;color:var(--on-dark-muted)}
+      .chat-head button{margin-left:auto;background:transparent;border:none;color:var(--on-dark);font-size:1.2rem;line-height:1;min-width:36px;min-height:36px;cursor:pointer}
+      .chat-msgs{padding:14px;display:grid;gap:10px;overflow-y:auto;flex:1}
+      .chat-msg{max-width:88%;padding:10px 13px;border-radius:10px;font-size:.9rem;line-height:1.5}
+      .chat-msg.bot{background:var(--paper-2);border:1px solid var(--line);justify-self:start;border-bottom-left-radius:3px}
+      .chat-msg.user{background:var(--accent);color:#fff;justify-self:end;border-bottom-right-radius:3px}
+      .chat-msg a{color:var(--accent);font-weight:700}
+      .chat-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+      .chat-chip{border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:600;min-height:32px;cursor:pointer}
+      .chat-chip:hover{border-color:var(--accent);color:var(--accent)}
+      .chat-form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+      .chat-form input{flex:1;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--text);font-size:.9rem;min-width:0}
+      .chat-form button{min-height:44px;padding:9px 16px}
+
+      @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.btn,.toast{transition:none}.chat-fab,.chat-fab::after{animation:none}}
+    </style>
+  </head>
+  <body class="gated">
+
+    <!-- ENTRANCE GATE -->
+    <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Enter Veritas Law">
+      <div class="gate-panel left" aria-hidden="true"></div>
+      <div class="gate-panel right" aria-hidden="true"></div>
+      <div class="gate-center">
+        <div class="gate-word">VERITAS<b>·</b>LAW</div>
+        <p class="gate-sub">It's business. But it's personal.</p>
+        <button class="gate-btn" id="gateBtn" type="button" aria-label="Enter Veritas Law">
+          <svg width="46" height="44" viewBox="0 0 600 560" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="300" cy="52" r="16"/><path d="M300 68 V96"/><path d="M84 108 H516"/><circle cx="300" cy="108" r="9"/><path d="M300 96 V430"/><path d="M84 108 L40 236 M84 108 L128 236 M84 108 V232"/><path d="M516 108 L472 236 M516 108 L560 236 M516 108 V232"/><path d="M28 236 H140 M28 236 Q84 288 140 236"/><path d="M460 236 H572 M460 236 Q516 288 572 236"/><path d="M262 430 H338 L356 478 H244 Z"/><path d="M224 506 H376"/></svg>
+        </button>
+        <span class="gate-enter">Tap the scales to enter</span>
+      </div>
+    </div>
+
+    <div class="util">
+      <div class="wrap">
+        <span class="hide-sm">Crisis line, 24 hours:</span>
+        <a href="tel:+442033210700">+44 20 3321 7000</a>
+        <span class="spacer"></span>
+        <span class="hide-sm">London · New York · Singapore</span>
+        <a href="#contact" data-nav="contact">Offices</a>
+        <a href="#contact" data-nav="contact">Client enquiries</a>
+      </div>
+    </div>
+
+    <header class="site">
+      <div class="wrap nav">
+        <a class="wordmark" href="#home" data-nav="home">VERITAS<b>·</b>LAW<small>It's business. But it's personal.</small></a>
+        <nav class="main" aria-label="Main">
+          <a href="#home" data-nav="home">Home</a>
+          <a href="#practice" data-nav="practice">Practice Areas</a>
+          <a href="#attorneys" data-nav="attorneys">Attorneys</a>
+          <a href="#results" data-nav="results">Results</a>
+          <a href="#insights" data-nav="insights">Insights</a>
+          <a href="#faq" data-nav="faq">FAQ</a>
+          <a href="#contact" data-nav="contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="soundToggle" type="button" aria-label="Turn opening sounds on or off" aria-pressed="true" title="Soft opening sounds">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path class="snd-waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="snd-waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+          </button>
+          <button class="icon-btn" id="searchOpen" aria-label="Search the site">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+          <a class="btn btn-accent consult" href="#contact" data-nav="contact">Free Consultation</a>
+          <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#practice" data-nav="practice">Practice Areas</a>
+        <a href="#attorneys" data-nav="attorneys">Attorneys</a>
+        <a href="#results" data-nav="results">Results</a>
+        <a href="#insights" data-nav="insights">Insights</a>
+        <a href="#faq" data-nav="faq">FAQ</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+        <a class="btn btn-accent" href="#contact" data-nav="contact">Free Consultation</a>
+      </div>
+    </header>
+
+    <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Site search">
+      <div class="search-box">
+        <div class="row">
+          <input type="search" id="siteSearch" placeholder="How can we help you?" aria-label="Search attorneys, practice areas and insights" />
+          <button class="icon-btn" id="searchClose" aria-label="Close search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- ================= HOME PAGE ================= -->
+      <div class="page active" data-page="home">
+      <!-- SHORTCUT STRIP — swipeable chips to every section -->
+      <nav class="shortcut-strip" aria-label="Section shortcuts">
+        <div class="sc-track">
+          <a class="sc-chip" href="#home" data-nav="home">Home</a>
+          <a class="sc-chip" href="#practice" data-nav="practice">Practice Areas</a>
+          <a class="sc-chip" href="#attorneys" data-nav="attorneys">Attorneys</a>
+          <a class="sc-chip" href="#results" data-nav="results">Results</a>
+          <a class="sc-chip" href="#insights" data-nav="insights">Insights</a>
+          <a class="sc-chip" href="#faq" data-nav="faq">FAQ</a>
+          <a class="sc-chip" href="#contact" data-nav="contact">Offices</a>
+          <a class="sc-chip" href="#contact" data-nav="contact">Contact</a>
+        </div>
+      </nav>
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-scales" aria-hidden="true">
+          <svg viewBox="0 0 600 560" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="300" cy="52" r="16"/><path d="M300 68 V96"/><path d="M84 108 H516"/><circle cx="84" cy="108" r="7"/><circle cx="516" cy="108" r="7"/><circle cx="300" cy="108" r="9"/><path d="M300 96 V430"/><path d="M84 108 L40 236 M84 108 L128 236 M84 108 V232"/><path d="M516 108 L472 236 M516 108 L560 236 M516 108 V232"/><path d="M28 236 H140 M28 236 Q84 288 140 236"/><path d="M460 236 H572 M460 236 Q516 288 572 236"/><path d="M262 430 H338 L356 478 H244 Z"/><path d="M224 506 H376"/></svg>
+        </div>
+        <div class="wrap">
+          <div class="hero-inner">
+                        <div class="hero-emblem" aria-hidden="true">
+              <svg viewBox="0 0 600 560" fill="none" stroke="url(#emblemGold)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="emblemGold" x1="0" y1="0" x2="0" y2="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f6c177"/><stop offset=".55" stop-color="#f2a65e"/><stop offset="1" stop-color="#bc4413"/></linearGradient></defs><circle cx="300" cy="46" r="20" fill="#f2a65e" stroke="none"/><path d="M300 66 V96"/><path d="M70 108 H530"/><circle cx="70" cy="108" r="9" fill="#f2a65e" stroke="none"/><circle cx="530" cy="108" r="9" fill="#f2a65e" stroke="none"/><circle cx="300" cy="108" r="11"/><path d="M300 96 V424"/><path d="M70 108 L22 244 M70 108 L118 244 M70 108 V238"/><path d="M530 108 L482 244 M530 108 L578 244 M530 108 V238"/><path d="M8 244 H132 M8 244 Q70 302 132 244"/><path d="M468 244 H592 M468 244 Q530 302 592 244"/><path d="M258 424 H342 L362 476 H238 Z"/><path d="M214 504 H386"/><path d="M188 532 H412"/></svg>
+            </div>
+            <p class="label on-dark">Veritas Law LLP — Est. 1998</p>
+            <h1>Counsel for the moments that <em>decide everything.</em></h1>
+            <p class="lede">A disputes, corporate and private-wealth firm for businesses and families who cannot afford to lose. Senior lawyers only, straight answers, and a first consultation that costs you nothing.</p>
+            <figure class="hero-quote">
+              <span class="qmark" aria-hidden="true">&ldquo;</span>
+              <blockquote>Injustice anywhere is a threat to justice everywhere.</blockquote>
+              <figcaption>Martin Luther King Jr. — Letter from Birmingham Jail, 1963</figcaption>
+            </figure>
+            <div class="hero-ctas">
+              <a class="btn btn-accent" href="#contact" data-nav="contact">Book a Free Consultation</a>
+              <a class="btn btn-ghost-light" href="#practice" data-nav="practice">Explore Practice Areas</a>
+            </div>
+            <div class="hero-stats">
+              <div><span class="num">480+</span><span class="cap">Matters closed</span></div>
+              <div><span class="num">US$9.2bn</span><span class="cap">Value in dispute &amp; deals</span></div>
+              <div><span class="num">28</span><span class="cap">Years of practice</span></div>
+              <div><span class="num">3</span><span class="cap">Offices worldwide</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRUST STRIP -->
+      <div class="trust" aria-label="Recognition">
+        <div class="wrap">
+          <figure>
+            <span class="src">Chambers &amp; Partners 2026</span>
+            <span class="what">Ranked for Disputes and Private Wealth, 12th consecutive year</span>
+          </figure>
+          <figure>
+            <span class="src">The Legal 500, 2026</span>
+            <span class="what">Tier 1 — Commercial Litigation and Real Estate</span>
+          </figure>
+          <figure>
+            <span class="src">Financial Times</span>
+            <span class="what">Most Innovative Law Firm — Commended, 2025</span>
+          </figure>
+        </div>
+      </div>
+
+      <!-- HOME HUB — one entry point to every page -->
+      <section class="hub" aria-label="Explore Veritas Law">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label">Start Here</p>
+            <h2>Everything, in its own place</h2>
+            <p>Five short pages, one per topic. Pick where you want to go — nothing is buried, nothing is repeated.</p>
+          </div>
+          <div class="hub-grid">
+            <a class="hub-card" href="#practice" data-nav="practice">
+              <span class="hub-num">01</span>
+              <h3>Practice Areas</h3>
+              <p>Six areas of law, what each covers, and the partner who leads it.</p>
+              <span class="hub-go">Go to Practice Areas →</span>
+            </a>
+            <a class="hub-card" href="#attorneys" data-nav="attorneys">
+              <span class="hub-num">02</span>
+              <h3>Attorneys</h3>
+              <p>Meet all eight lawyers — search by name or filter by practice area.</p>
+              <span class="hub-go">Go to Attorneys →</span>
+            </a>
+            <a class="hub-card" href="#results" data-nav="results">
+              <span class="hub-num">03</span>
+              <h3>Results</h3>
+              <p>Recent outcomes with the figures attached, and what clients say.</p>
+              <span class="hub-go">Go to Results →</span>
+            </a>
+            <a class="hub-card" href="#insights" data-nav="insights">
+              <span class="hub-num">04</span>
+              <h3>Insights</h3>
+              <p>Alerts, deal news and plain-English guides from our lawyers.</p>
+              <span class="hub-go">Go to Insights →</span>
+            </a>
+            <a class="hub-card" href="#contact" data-nav="contact">
+              <span class="hub-num">05</span>
+              <h3>Contact &amp; Free Consultation</h3>
+              <p>Book a free consultation, find our three offices, read the FAQ.</p>
+              <span class="hub-go">Go to Contact →</span>
+            </a>
+            <a class="hub-card" href="#faq" data-nav="faq">
+              <span class="hub-num">06</span>
+              <h3>FAQ</h3>
+              <p>Fees, timing and confidentiality — the questions everyone asks first, answered plainly.</p>
+              <span class="hub-go">Go to FAQ →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      </div><!-- /home page (hero, trust, hub) -->
+
+      <!-- ================= PRACTICE AREAS PAGE ================= -->
+      <div class="page" data-page="practice">
+      <section id="practice">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label">Practice Areas</p>
+            <h2>Four worlds of work. One standard.</h2>
+            <p>Organised the way clients actually arrive — by the problem in front of them, not by our internal departments. Open any area to see its full page: what it covers, the matters we handle, and who leads it.</p>
+          </div>
+          <div class="practice-grid" id="practiceGrid"></div>
+        </div>
+      </section>
+      </div><!-- /practice page -->
+
+      <!-- ================= SERVICE PAGE (one per practice area, filled by script) ================= -->
+      <div class="page" data-page="service">
+        <section>
+          <div class="wrap">
+            <button class="btn btn-line svc-back" id="serviceBack" type="button">← All Practice Areas</button>
+            <div id="serviceBody"></div>
+          </div>
+        </section>
+      </div><!-- /service page -->
+
+      <!-- ================= HOME PAGE (continued: help band, then short about at the very end) ================= -->
+      <div class="page page-flex active" data-page="home">
+      <!-- ABOUT -->
+      <section class="about" id="about" style="order:2">
+        <div class="wrap">
+          <div class="about-grid">
+            <div>
+              <p class="label">About Veritas</p>
+              <h2 style="margin-bottom:18px">A small firm, on purpose.</h2>
+              <p>Founded in 1998 on one refusal: no hand-offs, no inflated teams, no advice that protects the adviser instead of the client. Partner-led, fees agreed up front — and we still take the first call ourselves.</p>
+              <a class="btn btn-dark" href="#attorneys" data-nav="attorneys" style="margin-top:8px">Meet the Team</a>
+            </div>
+            <div class="why-list">
+              <div class="why-item">
+                <h3>Partner-led, always</h3>
+                <p>The lawyer you instruct is the lawyer who does the work.</p>
+              </div>
+              <div class="why-item">
+                <h3>Fees agreed up front</h3>
+                <p>Fixed or estimated in writing before we start. No surprise invoices.</p>
+              </div>
+              <div class="why-item">
+                <h3>Answers within one business day</h3>
+                <p>From a lawyer, not an intake team. Crises reach the 24-hour line.</p>
+              </div>
+              <div class="why-item">
+                <h3>Confidential by default</h3>
+                <p>Protected by legal privilege from the first conversation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOME CLOSING — see if we can help + consultation CTA -->
+      <section class="home-close" style="order:1">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label on-dark">See If We Can Help</p>
+            <h2>Not sure where your matter fits?</h2>
+            <p>Most people who reach us are not sure either. You do not need the right legal words, the right department, or a finished story — just tell us what happened, in your own words, and a partner will point you the right way.</p>
+          </div>
+          <div class="points">
+            <p><b>It costs nothing to ask.</b> The first consultation is free, confidential, and carries no obligation.</p>
+            <p><b>A partner replies within one business day</b> — and if we are not the right firm, we will say so plainly and tell you who is.</p>
+            <p><b>Urgent?</b> The crisis line is answered 24 hours a day: <a href="tel:+442033210700" style="color:#fff;font-weight:700">+44 20 3321 7000</a>.</p>
+          </div>
+          <a class="btn btn-accent" href="#contact" data-nav="contact">Request My Free Consultation</a>
+        </div>
+      </section>
+      </div><!-- /home page (about + closing) -->
+
+      <!-- ================= ATTORNEYS PAGE ================= -->
+      <div class="page" data-page="attorneys">
+      <section id="attorneys" style="padding-top:56px">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label">Our People</p>
+            <h2>Find your lawyer</h2>
+            <p>Search by name, or filter by practice area. Open any profile for a direct phone number and email — no gatekeepers, no contact forms standing in between.</p>
+          </div>
+          <div class="att-tools">
+            <div class="search-wrap">
+              <input type="search" id="attSearch" placeholder="Search by name — e.g. “Vance” or “Shah”" aria-label="Search attorneys by name" />
+            </div>
+          </div>
+          <div class="chips" id="attChips" role="group" aria-label="Filter attorneys by practice area"></div>
+          <div class="att-grid" id="attGrid"></div>
+          <p class="no-results" id="attEmpty">No attorney matches that search. Try a different name, or clear the practice filter.</p>
+        </div>
+      </section>
+      </div><!-- /attorneys page -->
+
+      <!-- ================= ATTORNEY PROFILE PAGE (one per attorney, filled by script) ================= -->
+      <div class="page" data-page="profile">
+        <section>
+          <div class="wrap">
+            <button class="btn btn-line svc-back" id="profileBack" type="button">← All Attorneys</button>
+            <div id="profileBody"></div>
+          </div>
+        </section>
+      </div><!-- /profile page -->
+
+      <!-- ================= RESULTS PAGE ================= -->
+      <div class="page" data-page="results">
+      <section class="results" id="results">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label on-dark">Our Results</p>
+            <h2>Proof, with the numbers attached</h2>
+            <p>Selected recent outcomes. Client names are withheld where confidentiality requires it — the figures are not.</p>
+          </div>
+          <div class="res-grid">
+            <div class="res-card">
+              <span class="amt">US$2.4bn</span>
+              <p class="what">Cross-border acquisition closed for a listed technology group, across four jurisdictions and one very hostile timetable.</p>
+              <span class="area">Corporate &amp; M&amp;A · 2026</span>
+            </div>
+            <div class="res-card">
+              <span class="amt">US$860m</span>
+              <p class="what">Arbitral award set aside in full for a state energy company — one of the largest set-aside applications of the year.</p>
+              <span class="area">Disputes &amp; Litigation · 2026</span>
+            </div>
+            <div class="res-card">
+              <span class="amt">£310m</span>
+              <p class="what">Real estate portfolio refinanced across three jurisdictions without a single trading day lost for the client.</p>
+              <span class="area">Real Estate · 2025</span>
+            </div>
+            <div class="res-card">
+              <span class="amt">Claim dismissed</span>
+              <p class="what">Employment tribunal claim against a global retailer dismissed in full, with costs recovered for the client.</p>
+              <span class="area">Employment &amp; Workplace · 2025</span>
+            </div>
+          </div>
+          <p class="res-note">Past results do not guarantee a similar outcome in any future matter. Every case turns on its own facts.</p>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section id="testimonials">
+        <div class="wrap">
+          <div class="sec-head" style="margin-bottom:26px">
+            <p class="label">Client Words</p>
+            <h2>What clients say after the matter closes</h2>
+          </div>
+          <figure class="quote-box">
+            <blockquote id="quoteText"></blockquote>
+            <figcaption id="quoteBy"></figcaption>
+            <div class="quote-nav">
+              <button class="btn btn-line" id="quotePrev" aria-label="Previous testimonial">← Prev</button>
+              <button class="btn btn-line" id="quoteNext" aria-label="Next testimonial">Next →</button>
+              <div class="dots" id="quoteDots"></div>
+            </div>
+          </figure>
+        </div>
+      </section>
+      </div><!-- /results page -->
+
+      <!-- ================= INSIGHTS PAGE ================= -->
+      <div class="page" data-page="insights">
+      <section class="insights" id="insights">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label">Insights</p>
+            <h2>The Latest from Veritas</h2>
+            <p>Alerts, deal announcements and plain-English guides — dated, categorised, and written by the lawyers who do the work.</p>
+          </div>
+          <div class="tabs" id="insTabs" role="group" aria-label="Filter insights by type"></div>
+          <div class="ins-grid" id="insGrid"></div>
+        </div>
+      </section>
+      </div><!-- /insights page -->
+
+      <!-- ================= FAQ PAGE ================= -->
+      <div class="page" data-page="faq">
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label">Questions</p>
+            <h2>Before you ask</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>How much does the first consultation cost?<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="ans"><p>Nothing. The first consultation — up to 30 minutes, by phone, video or in person — is free and confidential. We will tell you honestly whether you have a case or a deal worth doing, what it is likely to cost, and what happens next. If we are not the right firm, we will say so and point you to who is.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>How are your fees structured?<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="ans"><p>Fixed fees wherever the work can be scoped — most private-wealth, real-estate and employment matters. For disputes, a written estimate with staged caps, agreed before each phase. Qualifying dispute clients may be offered a success-based arrangement, where part of our fee depends on the outcome. You will never receive an invoice you were not warned about.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>How quickly will I hear back?<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="ans"><p>Within one business day, from a lawyer — not an intake team. If your matter is urgent (an arrest, an injunction, a freezing order, a deadline this week), call the 24-hour crisis line on +44 20 3321 7000 and you will reach the duty partner directly.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Can you act for me outside the UK?<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="ans"><p>Yes. With offices in London, New York and Singapore, and a trusted network of correspondent firms, we regularly run matters across Europe, the US, the Gulf and Asia-Pacific. One partner leads the whole matter, wherever the pieces sit.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Is what I tell you confidential?<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="ans"><p>Yes — from the first conversation, whether or not you go on to instruct us. Communications with our lawyers are protected by legal professional privilege, and the details you send through the consultation form are used only to respond to your enquiry.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      </div><!-- /faq page -->
+
+      <!-- ================= CONTACT PAGE ================= -->
+      <div class="page page-flex" data-page="contact">
+      <!-- LOCATIONS -->
+      <section id="locations" style="padding-top:56px;order:2">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="label">Offices</p>
+            <h2>Three offices, one firm</h2>
+          </div>
+          <div class="loc-grid">
+            <div class="loc-card">
+              <h3>London — Head Office</h3>
+              <address>14 Lincoln's Inn Fields<br />London WC2A 3BP, United Kingdom</address>
+              <div class="row"><span>Phone</span><a href="tel:+442033217000">+44 20 3321 7000</a></div>
+              <div class="row"><span>Mon – Fri</span><span>8:30am – 6:30pm</span></div>
+              <div class="row"><span>Saturday</span><span>By appointment</span></div>
+              <div class="row"><span>Crisis line</span><span>24 hours, every day</span></div>
+            </div>
+            <div class="loc-card">
+              <h3>New York</h3>
+              <address>437 Madison Avenue, Suite 2100<br />New York, NY 10022, United States</address>
+              <div class="row"><span>Phone</span><a href="tel:+12125550194">+1 (212) 555-0194</a></div>
+              <div class="row"><span>Mon – Fri</span><span>9:00am – 6:00pm</span></div>
+              <div class="row"><span>Saturday</span><span>Closed</span></div>
+              <div class="row"><span>Crisis line</span><span>Via London, 24 hours</span></div>
+            </div>
+            <div class="loc-card">
+              <h3>Singapore</h3>
+              <address>8 Marina Boulevard, Level 11<br />Singapore 018981</address>
+              <div class="row"><span>Phone</span><a href="tel:+6565550142">+65 6555 0142</a></div>
+              <div class="row"><span>Mon – Fri</span><span>9:00am – 6:30pm</span></div>
+              <div class="row"><span>Saturday</span><span>By appointment</span></div>
+              <div class="row"><span>Crisis line</span><span>Via London, 24 hours</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONSULTATION -->
+      <section class="consult" id="consult" style="order:1">
+        <div class="wrap">
+          <div class="consult-grid">
+            <div>
+              <div class="sec-head" style="margin-bottom:22px">
+                <p class="label on-dark">Free Case Evaluation</p>
+                <h2>Request a consultation</h2>
+                <p>Tell us what happened, in your own words. A partner — not a call centre — reads every request.</p>
+              </div>
+              <div class="consult-points">
+                <div><span class="tick">✓</span><p><b>Free and confidential.</b> The first consultation costs nothing and is protected by legal privilege.</p></div>
+                <div><span class="tick">✓</span><p><b>Answered within one business day</b> by the lawyer who would run your matter.</p></div>
+                <div><span class="tick">✓</span><p><b>No obligation.</b> If we can't help, we will tell you plainly and suggest who can.</p></div>
+                <div><span class="tick">✓</span><p><b>Urgent?</b> Call the 24-hour crisis line: <a href="tel:+442033210700" style="color:#fff;font-weight:700">+44 20 3321 7000</a></p></div>
+              </div>
+            </div>
+            <div>
+              <form class="intake" id="intakeForm" novalidate>
+                <h3>See if we can help</h3>
+                <p class="sub">Fields marked * are required. Two minutes, no documents needed yet.</p>
+                <div class="frow">
+                  <div class="field" data-req>
+                    <label for="fFirst">First name *</label>
+                    <input id="fFirst" name="first" type="text" autocomplete="given-name" aria-label="First name" />
+                    <span class="err">Please enter your first name.</span>
+                  </div>
+                  <div class="field" data-req>
+                    <label for="fLast">Last name *</label>
+                    <input id="fLast" name="last" type="text" autocomplete="family-name" aria-label="Last name" />
+                    <span class="err">Please enter your last name.</span>
+                  </div>
+                </div>
+                <div class="frow">
+                  <div class="field" data-req data-type="phone">
+                    <label for="fPhone">Phone *</label>
+                    <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+44 …" aria-label="Phone" />
+                    <span class="err">Please enter a valid phone number.</span>
+                  </div>
+                  <div class="field" data-req data-type="email">
+                    <label for="fEmail">Email *</label>
+                    <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email" />
+                    <span class="err">Please enter a valid email address.</span>
+                  </div>
+                </div>
+                <div class="frow">
+                  <div class="field" data-req>
+                    <label for="fMatter">Type of matter *</label>
+                    <select id="fMatter" name="matter" aria-label="Type of matter">
+                      <option value="">Select a matter type…</option>
+                      <option>Disputes &amp; Litigation</option>
+                      <option>Corporate &amp; M&amp;A</option>
+                      <option>Private Wealth &amp; Capital</option>
+                      <option>Real Estate</option>
+                      <option>Employment &amp; Workplace</option>
+                      <option>Innovation &amp; Technology</option>
+                      <option>Something else</option>
+                    </select>
+                    <span class="err">Please choose the closest type of matter.</span>
+                  </div>
+                  <div class="field">
+                    <label for="fOffice">Preferred office</label>
+                    <select id="fOffice" name="office" aria-label="Preferred office">
+                      <option>London</option>
+                      <option>New York</option>
+                      <option>Singapore</option>
+                      <option>Video call — no preference</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field" data-req>
+                  <label for="fMsg">Please describe what happened *</label>
+                  <textarea id="fMsg" name="message" aria-label="Please describe what happened" placeholder="A few sentences is enough — who, what, and any deadline you are facing."></textarea>
+                  <span class="err">Please add a short description (at least 20 characters).</span>
+                </div>
+                <button class="btn btn-accent" type="submit" style="width:100%">Request My Free Consultation</button>
+                <p class="form-note">Submitting this form does not create a lawyer–client relationship. Your details are used only to respond to this enquiry and are never shared.</p>
+              </form>
+              <div class="form-success" id="formSuccess" tabindex="-1">
+                <p class="label">Request Received</p>
+                <p class="big">Thank you — a partner will be in touch.</p>
+                <span class="ref" id="refCode"></span>
+                <p id="successDetail"></p>
+                <p>This is a demonstration website, so no message has been sent anywhere. In a live deployment this reference would be emailed to you and the request would land in the firm's intake inbox. Keep the reference if you call us: <a href="tel:+442033210700" style="color:var(--accent);font-weight:600">+44 20 3321 7000</a>.</p>
+                <button class="btn btn-line" id="formAgain" type="button">Send another request</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div><!-- /contact page -->
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <a class="wordmark" href="#home" data-nav="home" style="margin-bottom:12px;display:inline-block">VERITAS<b>·</b>LAW</a>
+            <p style="margin:10px 0 0;max-width:300px">A demo law firm website — disputes, corporate and private wealth counsel, modelled on the structure and design discipline of top-tier firm sites.</p>
+          </div>
+          <div>
+            <h4>Firm</h4>
+            <ul>
+              <li><a href="#home" data-nav="home">Home</a></li>
+              <li><a href="#practice" data-nav="practice">Practice Areas</a></li>
+              <li><a href="#attorneys" data-nav="attorneys">Attorneys</a></li>
+              <li><a href="#results" data-nav="results">Results</a></li>
+              <li><a href="#insights" data-nav="insights">Insights</a></li>
+              <li><a href="#faq" data-nav="faq">FAQ</a></li>
+              <li><a href="#contact" data-nav="contact">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Offices</h4>
+            <ul>
+              <li><a href="#contact" data-nav="contact">London — Head Office</a></li>
+              <li><a href="#contact" data-nav="contact">New York</a></li>
+              <li><a href="#contact" data-nav="contact">Singapore</a></li>
+              <li><a href="tel:+442033210700">Crisis line: +44 20 3321 7000</a></li>
+              <li><a href="#contact" data-nav="contact">Media &amp; general enquiries</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Insights, monthly</h4>
+            <p style="margin:0 0 6px">One email a month: legal alerts and deal notes that matter. No noise.</p>
+            <form class="subscribe-row" id="subscribeForm" novalidate>
+              <input type="email" id="subEmail" placeholder="Your email address" aria-label="Email address for insights newsletter" />
+              <button class="btn btn-accent" type="submit">Subscribe</button>
+            </form>
+            <p class="sub-msg" id="subMsg"></p>
+          </div>
+        </div>
+        <p class="refs">Design &amp; functionality references studied for this demo (visited 23 Nov 2026): <a href="https://www.lw.com/">Latham &amp; Watkins</a> (structure, people directory, awards strip) · <a href="https://www.skadden.com/">Skadden</a> (restraint, search-first) · <a href="https://www.cooley.com/">Cooley</a> (practices tabs, resource hubs) · <a href="https://www.mishcon.com/">Mishcon de Reya</a> (dark premium look, key contacts, crisis line) · <a href="https://www.forthepeople.com/">Morgan &amp; Morgan</a> (intake form, phone-first contact, results).</p>
+        <div class="foot-bottom">
+          <span>© 2026 Veritas Law LLP — demonstration website. Fictional firm; people, results and recognitions are sample content for design purposes.</span>
+          <span>Privacy · Terms · SRA-style regulation notice (demo)</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- CHATBOT -->
+    <button class="chat-fab" id="chatFab" type="button" aria-label="Chat with the Veritas assistant" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </button>
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Veritas assistant">
+      <div class="chat-head">
+        <div>
+          <div class="t">Veritas Assistant</div>
+          <div class="s">Answers from this site · Not legal advice</div>
+        </div>
+        <button id="chatClose" type="button" aria-label="Close chat">×</button>
+      </div>
+      <div class="chat-msgs" id="chatMsgs"></div>
+      <div class="chat-chips" id="chatChips"></div>
+      <form class="chat-form" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Ask about fees, offices, lawyers…" aria-label="Ask a question" autocomplete="off" />
+        <button class="btn btn-accent" type="submit">Send</button>
+      </form>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      (function(){
+        "use strict";
+        var $ = function(s, c){ return (c||document).querySelector(s); };
+        var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+        /* ---------- Data ---------- */
+        var PRACTICES = [
+          { key:"disputes", num:"01", name:"Disputes & Litigation", short:"Court, arbitration and investigations — fought by the partner you instruct.",
+            long:"From first letter to final appeal, disputes are led personally by a partner. We act in commercial litigation, international arbitration, regulatory investigations and urgent injunctions — including the 2 a.m. kind.",
+            services:["Commercial litigation","International arbitration","Regulatory investigations","Injunctions & freezing orders","Mediation & settlement strategy"], contact:"eleanor-vance" },
+          { key:"corporate", num:"02", name:"Corporate & M&A", short:"Deals, financings and governance for companies at every stage.",
+            long:"Acquisitions, disposals, joint ventures and financings — scoped tightly, priced honestly, and closed on the timetable the deal actually needs, not the one the process prefers.",
+            services:["Mergers & acquisitions","Private equity & venture capital","Joint ventures","Corporate governance","Founder & shareholder advice"], contact:"marcus-hale" },
+          { key:"private", num:"03", name:"Private Wealth & Capital", short:"Wills, trusts, tax and succession for families and family offices.",
+            long:"Quiet, exact advice on wealth structuring, succession and family governance — for families whose affairs cross borders, generations and occasionally opinions.",
+            services:["Wills & estate planning","Trusts & family offices","Cross-border tax structuring","Succession & governance","Probate & estate administration"], contact:"priya-shah" },
+          { key:"realestate", num:"04", name:"Real Estate", short:"Acquisitions, development and leasing across three continents.",
+            long:"Commercial and prime residential real estate: acquisitions, disposals, development, financing and leasing — with completions run to the hour when the money requires it.",
+            services:["Acquisitions & disposals","Development & planning","Real estate finance","Commercial leasing","Prime residential"], contact:"daniel-okafor" },
+          { key:"employment", num:"05", name:"Employment & Workplace", short:"Contracts, exits and disputes — for employers and senior executives.",
+            long:"We act for employers and for the senior executives across the table from them: contracts, investigations, exits, tribunal claims and the reputational questions that come with all four.",
+            services:["Executive contracts & exits","Workplace investigations","Tribunal & court claims","Restructuring & redundancy","Restrictive covenants"], contact:"james-whitfield" },
+          { key:"innovation", num:"06", name:"Innovation & Technology", short:"AI, data and IP counsel for companies building new things.",
+            long:"For technology companies and the investors behind them: AI governance, data protection, IP strategy and the commercial contracts that turn a product into a business.",
+            services:["AI governance & regulation","Data protection & privacy","IP strategy & licensing","Technology contracts","Regulatory readiness"], contact:"sofia-marchetti" }
+        ];
+
+        var PRACTICE_EXTRA = {
+          disputes:{ plain:"When a contract, payment or deal turns into a fight, this is the team that takes it to court or arbitration — and usually ends it before it gets there.",
+            matters:["An US$860m arbitral award challenged and set aside in full (2026)","A freezing order obtained overnight to stop assets leaving the country","A supplier contract dispute fought to judgment for a listed retailer","A shareholder fall-out settled confidentially, before any hearing"] },
+          corporate:{ plain:"Buying, selling or funding a company — we run the deal from the first term sheet to the day the money moves.",
+            matters:["A US$2.4bn cross-border acquisition closed across four jurisdictions (2026)","A founder selling a majority stake while staying on as chief executive","A venture financing round documented and closed in three weeks","A joint venture between a UK group and a Gulf partner"] },
+          private:{ plain:"Wills, trusts and passing wealth to the next generation — arranged quietly and in plain English, so your family is protected.",
+            matters:["A family office restructured across the UK, the Gulf and Singapore","Wills and succession settled for three generations of one family","A cross-border estate administered without a single court application","Trust arrangements reviewed and updated after a change in tax law"] },
+          realestate:{ plain:"Buying, selling, developing or leasing property — homes, offices and whole portfolios, completed on time.",
+            matters:["A £310m property portfolio refinanced across three jurisdictions (2025)","A prime London home bought in ten days for an overseas family","Development funding and planning for a mixed-use scheme","A headquarters lease renegotiated for a growing technology company"] },
+          employment:{ plain:"Jobs, contracts and workplace disputes — for employers, and for senior executives whose career is on the line.",
+            matters:["A tribunal claim against a global retailer dismissed in full, with costs recovered (2025)","A chief executive's exit negotiated quietly, without press coverage","A workplace investigation run independently for a listed company's board","Restrictive covenants enforced against a departing sales team"] },
+          innovation:{ plain:"Law for companies building new technology — the AI rules, data protection, and who owns the ideas.",
+            matters:["An AI product cleared for launch across the UK and EU","A data breach answered inside the regulator's deadline","A software company's IP portfolio licensed to a US buyer","Investor diligence on a technology acquisition, completed in days"] }
+        };
+
+        var ATTORNEYS = [
+          { id:"eleanor-vance", name:"Eleanor Vance", initials:"EV", role:"Managing Partner", practice:"disputes", practiceName:"Disputes & Litigation", office:"London", phone:"+44 20 3321 7011", email:"e.vance@veritaslaw.example",
+            bio:"Eleanor founded Veritas's disputes practice and has led it for two decades. She acts in bet-the-company litigation and international arbitration for listed groups, states and family offices, and is the first call on the firm's 24-hour crisis line.",
+            focus:["Commercial litigation","International arbitration","Freezing injunctions"] },
+          { id:"marcus-hale", name:"Marcus Hale", initials:"MH", role:"Partner", practice:"corporate", practiceName:"Corporate & M&A", office:"New York", phone:"+1 (212) 555-0119", email:"m.hale@veritaslaw.example",
+            bio:"Marcus leads the firm's corporate work from New York. He has closed more than 120 acquisitions and disposals, including the US$2.4bn cross-border transaction that anchors this year's results, and advises boards on governance under pressure.",
+            focus:["Mergers & acquisitions","Board advisory","Cross-border deals"] },
+          { id:"priya-shah", name:"Priya Shah", initials:"PS", role:"Partner", practice:"private", practiceName:"Private Wealth & Capital", office:"London", phone:"+44 20 3321 7014", email:"p.shah@veritaslaw.example",
+            bio:"Priya advises families, trustees and family offices on structuring and succession across the UK, Gulf and Asia. Her practice is deliberately small: a short client list, known personally, advised for the long term.",
+            focus:["Trusts & family offices","Succession planning","Cross-border tax"] },
+          { id:"daniel-okafor", name:"Daniel Okafor", initials:"DO", role:"Partner", practice:"realestate", practiceName:"Real Estate", office:"Singapore", phone:"+65 6555 0148", email:"d.okafor@veritaslaw.example",
+            bio:"Daniel runs real estate from Singapore, acting on acquisitions, development and portfolio financings across Asia-Pacific and Europe. He led the £310m three-jurisdiction refinancing completed in 2025.",
+            focus:["Portfolio finance","Development","Acquisitions & disposals"] },
+          { id:"sofia-marchetti", name:"Sofia Marchetti", initials:"SM", role:"Partner", practice:"innovation", practiceName:"Innovation & Technology", office:"Singapore", phone:"+65 6555 0151", email:"s.marchetti@veritaslaw.example",
+            bio:"Sofia advises technology companies and their investors on AI governance, data and IP. She previously led legal for a listed software group, which shows: her advice starts from how the business actually ships product.",
+            focus:["AI governance","Data protection","IP strategy"] },
+          { id:"james-whitfield", name:"James Whitfield", initials:"JW", role:"Senior Counsel", practice:"employment", practiceName:"Employment & Workplace", office:"New York", phone:"+1 (212) 555-0126", email:"j.whitfield@veritaslaw.example",
+            bio:"James acts for employers and senior executives in the disputes where careers and reputations are on the line — investigations, exits and tribunal claims, including the 2025 claim dismissed in full with costs recovered.",
+            focus:["Executive exits","Investigations","Tribunal claims"] },
+          { id:"amara-lindqvist", name:"Amara Lindqvist", initials:"AL", role:"Partner", practice:"disputes", practiceName:"Disputes & Litigation", office:"London", phone:"+44 20 3321 7019", email:"a.lindqvist@veritaslaw.example",
+            bio:"Amara's practice is arbitration: energy, construction and shareholder disputes seated in London, Paris and Singapore. She was lead counsel on the US$860m award set aside in 2026.",
+            focus:["Energy arbitration","Shareholder disputes","Award challenges"] },
+          { id:"rafael-duarte", name:"Rafael Duarte", initials:"RD", role:"Counsel", practice:"corporate", practiceName:"Corporate & M&A", office:"London", phone:"+44 20 3321 7022", email:"r.duarte@veritaslaw.example",
+            bio:"Rafael advises founders and growth companies from first financing to exit — the firm's bridge between the corporate practice and the technology sector, and author of our founder financing guide.",
+            focus:["Venture capital","Founder advice","Growth-stage M&A"] }
+        ];
+
+        var INSIGHTS = [
+          { kind:"Insight", cat:"business", title:"AI in the workplace: what boards must decide before 2027", text:"New duties on automated decision-making are arriving jurisdiction by jurisdiction. The five decisions your board should minute this quarter.", date:"12 Nov 2026" },
+          { kind:"Press Release", cat:"work", title:"Veritas advises on US$2.4 billion cross-border acquisition", text:"A four-jurisdiction deal, closed on schedule: the Veritas corporate team advises a listed technology group on its largest acquisition to date.", date:"28 Oct 2026" },
+          { kind:"Our Work", cat:"work", title:"Setting aside an US$860m arbitral award: how it was done", text:"Amara Lindqvist walks through the strategy, the evidence and the hearing that set aside one of the year's largest awards.", date:"14 Oct 2026" },
+          { kind:"Firm News", cat:"firm", title:"Veritas opens Singapore office, its third", text:"Eight lawyers, led by Daniel Okafor and Sofia Marchetti, establish the firm's Asia-Pacific base at Marina Boulevard.", date:"2 Oct 2026" },
+          { kind:"Guide", cat:"business", title:"A founder's guide to your first financing round", text:"Term sheets in plain English: what to sign, what to negotiate, and the three clauses that matter more than the valuation.", date:"18 Sep 2026" },
+          { kind:"Podcast", cat:"firm", title:"The Informed Board — quarterly governance briefing", text:"Our partners discuss disclosure duties, activist investors and the governance questions landing on boards this quarter. 34 minutes.", date:"5 Sep 2026" }
+        ];
+
+        var QUOTES = [
+          { text:"“They told us in week one what the case would cost and what it would take to win. Both numbers turned out to be right.”", by:"General Counsel", org:"FTSE-listed technology group — disputes client" },
+          { text:"“The partner we met on day one closed our deal on day ninety. That simply does not happen at the firms we used before.”", by:"Chief Executive", org:"Growth-stage software company — corporate client" },
+          { text:"“Priya has advised our family for eleven years. Succession stopped being a worry and became a plan.”", by:"Principal", org:"Private family office — private wealth client" }
+        ];
+
+        function toast(msg){
+          var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+          setTimeout(function(){ t.classList.remove("show"); }, 3200);
+        }
+        function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+        /* ---------- Soft opening sounds — gentle, pleasant, never harsh ---------- */
+        var audioCtx = null;
+        var soundOn = true;
+        function getAudioCtx(){
+          if (!soundOn) return null;
+          try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            return audioCtx;
+          } catch(e){ return null; }
+        }
+        function playTone(freq, delay, dur, vol, type){
+          var ctx = getAudioCtx(); if (!ctx) return;
+          try {
+            var t0 = ctx.currentTime + (delay || 0);
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = type || "sine";
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.exponentialRampToValueAtTime(vol || 0.07, t0 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(t0); osc.stop(t0 + dur + 0.05);
+          } catch(e){}
+        }
+        function playWhoosh(dur, vol){
+          var ctx = getAudioCtx(); if (!ctx) return;
+          try {
+            var len = Math.floor(ctx.sampleRate * dur);
+            var buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+            var data = buffer.getChannelData(0);
+            for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+            var src = ctx.createBufferSource(); src.buffer = buffer;
+            var filter = ctx.createBiquadFilter(); filter.type = "lowpass";
+            var t0 = ctx.currentTime;
+            filter.frequency.setValueAtTime(380, t0);
+            filter.frequency.exponentialRampToValueAtTime(1350, t0 + dur * 0.75);
+            var gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.exponentialRampToValueAtTime(vol || 0.028, t0 + 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+            src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+            src.start(t0);
+          } catch(e){}
+        }
+        function sfx(kind){
+          if (!soundOn) return;
+          if (kind === "gate"){
+            /* Gate opening: soft tak + airy slide + warm chime rising — pyari si, ajeeb nahi */
+            playTone(1180, 0, 0.09, 0.045, "sine");
+            playWhoosh(0.95, 0.032);
+            playTone(523.25, 0.06, 0.55, 0.055, "sine");
+            playTone(659.25, 0.20, 0.55, 0.05, "sine");
+            playTone(783.99, 0.36, 0.70, 0.045, "sine");
+            playTone(1046.5, 0.36, 0.45, 0.018, "sine");
+          } else if (kind === "card"){
+            /* Card / page opening: one soft, rounded chime */
+            playWhoosh(0.32, 0.016);
+            playTone(783.99, 0, 0.34, 0.055, "sine");
+            playTone(1174.66, 0.07, 0.28, 0.022, "sine");
+          } else if (kind === "rise"){
+            /* Upward slide (panels, service pages): halki si upar jaati hui dhun */
+            playTone(587.33, 0, 0.28, 0.045, "sine");
+            playTone(880, 0.10, 0.36, 0.04, "sine");
+          } else if (kind === "pop"){
+            playTone(659.25, 0, 0.22, 0.05, "sine");
+            playTone(987.77, 0.05, 0.20, 0.02, "sine");
+          } else {
+            /* nav / tick: sabse halki si */
+            playTone(698.46, 0, 0.14, 0.032, "sine");
+          }
+        }
+        var soundBtn = $("#soundToggle");
+        if (soundBtn){
+          soundBtn.addEventListener("click", function(){
+            soundOn = !soundOn;
+            soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+            soundBtn.style.opacity = soundOn ? "1" : "0.45";
+            var waves = soundBtn.querySelectorAll(".snd-waves");
+            for (var i = 0; i < waves.length; i++) waves[i].style.display = soundOn ? "" : "none";
+            if (soundOn) setTimeout(function(){ sfx("tick"); }, 30);
+            toast(soundOn ? "Soft opening sounds on" : "Opening sounds muted");
+          });
+        }
+
+        /* ---------- Mobile menu ---------- */
+        var burger = $("#burger"), mobileMenu = $("#mobileMenu");
+        burger.addEventListener("click", function(){
+          var open = mobileMenu.classList.toggle("open");
+          if (open) sfx("tick");
+          burger.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        $$("#mobileMenu a").forEach(function(a){ a.addEventListener("click", function(){ mobileMenu.classList.remove("open"); }); });
+
+        /* ---------- Page router ---------- */
+        var PAGES = ["home","practice","attorneys","results","insights","faq","contact","service","profile"];
+        function showPage(id){
+          if (PAGES.indexOf(id) < 0) id = "home";
+          $$(".page").forEach(function(p){ p.classList.toggle("active", p.dataset.page === id); });
+          var navId = id === "service" ? "practice" : (id === "profile" ? "attorneys" : id);
+          $$("[data-nav]").forEach(function(a){ a.classList.toggle("nav-active", a.getAttribute("data-nav") === navId); });
+          window.scrollTo(0, 0);
+        }
+        function goPage(id){
+          showPage(id);
+          try { if (location.hash !== "#" + id) history.pushState(null, "", "#" + id); } catch(e){}
+        }
+        function syncFromHash(){
+          var h = (location.hash || "").replace("#", "");
+          showPage(h === "service" ? "practice" : (h === "profile" ? "attorneys" : h));
+        }
+        window.addEventListener("hashchange", syncFromHash);
+        window.addEventListener("popstate", syncFromHash);
+        document.addEventListener("click", function(e){
+          var a = e.target && e.target.closest ? e.target.closest("a[data-nav]") : null;
+          if (!a) return;
+          e.preventDefault();
+          if (a.classList.contains("hub-card")) sfx("card"); else sfx("nav");
+          goPage(a.getAttribute("data-nav"));
+          mobileMenu.classList.remove("open");
+          burger.setAttribute("aria-expanded", "false");
+          var cp = $("#chatPanel");
+          if (cp && cp.classList.contains("open")) toggleChat(false);
+        });
+        syncFromHash();
+
+        /* ---------- Entrance gate ---------- */
+        var gate = $("#gate");
+        $("#gateBtn").addEventListener("click", function(){
+          sfx("gate");
+          gate.classList.add("open");
+          document.body.classList.remove("gated");
+          setTimeout(function(){ gate.classList.add("gone"); }, 1050);
+        });
+
+        /* ---------- Practice areas & service pages ---------- */
+        var practiceGrid = $("#practiceGrid");
+        var attorneyById = {};
+        ATTORNEYS.forEach(function(a){ attorneyById[a.id] = a; });
+        PRACTICES.forEach(function(p){ var x = PRACTICE_EXTRA[p.key]; if (x){ p.plain = x.plain; p.matters = x.matters; } });
+
+
+        PRACTICES.forEach(function(p){
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "pcard"; b.dataset.key = p.key;
+          b.setAttribute("aria-label", "Open the " + p.name + " service page");
+          b.innerHTML = '<span class="num">' + p.num + '</span><h3>' + p.name + '</h3><p>' + p.plain + '</p><span class="go">Open this service page →</span>';
+          b.addEventListener("click", function(){ openService(p); });
+          practiceGrid.appendChild(b);
+        });
+
+        function openService(p){
+          sfx("rise");
+          var kc = attorneyById[p.contact];
+          $("#serviceBody").innerHTML =
+            '<p class="label">Practice Area ' + p.num + ' of 06</p>' +
+            '<h2 style="font-size:clamp(2rem,5vw,3rem)">' + p.name + '</h2>' +
+            '<p class="svc-plain">' + p.plain + '</p>' +
+            '<div class="svc-grid"><div>' +
+              '<h3>What we do</h3><p>' + p.long + '</p>' +
+              '<h3>Key services</h3><ul>' + p.services.map(function(s){ return '<li>' + s + '</li>'; }).join("") + '</ul>' +
+              '<h3>Typical matters we handle</h3><ul>' + p.matters.map(function(s){ return '<li>' + s + '</li>'; }).join("") + '</ul>' +
+              '<p style="margin-top:28px"><button class="btn btn-accent" type="button" id="svcConsult">Request my free consultation</button></p>' +
+              '<p style="font-size:.88rem;color:var(--muted)">Free and confidential — a partner replies within one business day.</p>' +
+            '</div>' +
+            '<aside class="svc-side"><p class="label">Key Contact</p>' +
+              '<p class="kc-name"><button type="button" id="svcAttorney" style="background:none;border:none;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-align:left">' + kc.name + '</button></p>' +
+              '<p style="color:var(--muted);margin:0 0 12px">' + kc.role + ' · ' + kc.office + ' office</p>' +
+              '<p style="margin:0 0 4px"><a href="tel:' + kc.phone.replace(/[^+\d]/g,"") + '">' + kc.phone + '</a></p>' +
+              '<p style="margin:0 0 18px"><a href="mailto:' + kc.email + '">' + kc.email + '</a></p>' +
+              '<button class="btn btn-line" type="button" id="svcProfile">View ' + kc.name.split(" ")[0] + '’s full profile</button>' +
+            '</aside></div>';
+          showPage("service");
+          try { history.pushState(null, "", "#practice"); } catch(e){}
+          $("#svcConsult").addEventListener("click", function(){
+            sfx("nav");
+            var sel = $("#fMatter");
+            for (var i = 0; i < sel.options.length; i++){
+              if (sel.options[i].text === p.name){ sel.selectedIndex = i; break; }
+            }
+            goPage("contact");
+          });
+          $("#svcAttorney").addEventListener("click", function(){ openAttorney(kc); });
+          $("#svcProfile").addEventListener("click", function(){ openAttorney(kc); });
+        }
+        $("#serviceBack").addEventListener("click", function(){ sfx("nav"); goPage("practice"); });
+
+        /* ---------- Attorneys ---------- */
+        var attGrid = $("#attGrid"), attChips = $("#attChips"), attSearch = $("#attSearch"), attEmpty = $("#attEmpty");
+        var attFilter = "all";
+        var chipDefs = [{key:"all", name:"All Attorneys"}].concat(PRACTICES.map(function(p){ return {key:p.key, name:p.name}; }));
+        chipDefs.forEach(function(c){
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "chip" + (c.key === "all" ? " active" : ""); b.textContent = c.name; b.dataset.key = c.key;
+          b.addEventListener("click", function(){ sfx("tick"); setAttFilter(c.key); });
+          attChips.appendChild(b);
+        });
+        function setAttFilter(key){
+          attFilter = key;
+          $$("#attChips .chip").forEach(function(c){ c.classList.toggle("active", c.dataset.key === key); });
+          renderAttorneys();
+        }
+        function renderAttorneys(){
+          var q = attSearch.value.trim().toLowerCase();
+          var list = ATTORNEYS.filter(function(a){
+            var okF = attFilter === "all" || a.practice === attFilter;
+            var okQ = !q || a.name.toLowerCase().indexOf(q) > -1 || a.practiceName.toLowerCase().indexOf(q) > -1;
+            return okF && okQ;
+          });
+          attGrid.innerHTML = "";
+          list.forEach(function(a){
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "acard";
+            b.setAttribute("aria-label", "View profile of " + a.name);
+            b.innerHTML = '<span class="mono"><span>' + a.initials + '</span></span><span class="body"><h3>' + a.name + '</h3>' +
+              '<span class="role">' + a.role + '</span><span class="meta" style="display:block">' + a.practiceName + '<br />' + a.office + ' office</span></span>';
+            b.addEventListener("click", function(){ openAttorney(a); });
+            attGrid.appendChild(b);
+          });
+          attEmpty.style.display = list.length ? "none" : "block";
+        }
+        attSearch.addEventListener("input", renderAttorneys);
+        renderAttorneys();
+
+        /* ---------- Attorney profile page ---------- */
+        function openAttorney(a){
+          sfx("card");
+          $("#profileBody").innerHTML =
+            '<div class="mono-lg">' + a.initials + '</div>' +
+            '<p class="label">Attorney Profile</p>' +
+            '<h2 style="font-size:clamp(2rem,5vw,3rem)">' + a.name + '</h2>' +
+            '<p class="svc-plain">' + a.role + ' — ' + a.practiceName + ' · ' + a.office + ' office</p>' +
+            '<div class="svc-grid"><div>' +
+              '<h3>About ' + a.name.split(" ")[0] + '</h3><p>' + a.bio + '</p>' +
+              '<h3>Areas of focus</h3><ul>' + a.focus.map(function(f){ return '<li>' + f + '</li>'; }).join("") + '</ul>' +
+              '<p style="margin-top:28px"><button class="btn btn-accent" type="button" id="profConsult">Request a consultation with ' + a.name.split(" ")[0] + '</button></p>' +
+              '<p style="font-size:.88rem;color:var(--muted)">Free and confidential — ' + a.name.split(" ")[0] + ' replies personally within one business day.</p>' +
+            '</div>' +
+            '<aside class="svc-side"><p class="label">Contact ' + a.name.split(" ")[0] + ' Directly</p>' +
+              '<p style="margin:14px 0 4px">Direct: <a href="tel:' + a.phone.replace(/[^+\d]/g,"") + '">' + a.phone + '</a></p>' +
+              '<p style="margin:0 0 18px">Email: <a href="mailto:' + a.email + '">' + a.email + '</a></p>' +
+              '<button class="btn btn-line" type="button" id="profPractice">See the ' + a.practiceName.split(" &")[0] + ' service page</button>' +
+            '</aside></div>';
+          showPage("profile");
+          try { history.pushState(null, "", "#attorneys"); } catch(e){}
+          $("#profConsult").addEventListener("click", function(){ sfx("nav"); goPage("contact"); });
+          $("#profPractice").addEventListener("click", function(){
+            var pr = null;
+            PRACTICES.forEach(function(x){ if (x.key === a.practice) pr = x; });
+            if (pr) openService(pr);
+          });
+        }
+        $("#profileBack").addEventListener("click", function(){ sfx("nav"); goPage("attorneys"); });
+        document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ closeSearch(); } });
+
+        /* ---------- Insights ---------- */
+        var insTabs = $("#insTabs"), insGrid = $("#insGrid");
+        var tabDefs = [ {key:"all", name:"All"}, {key:"firm", name:"Firm News"}, {key:"work", name:"Our Work"}, {key:"business", name:"Business & Guides"} ];
+        tabDefs.forEach(function(t){
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "tab" + (t.key === "all" ? " active" : ""); b.textContent = t.name; b.dataset.key = t.key;
+          b.addEventListener("click", function(){
+            sfx("tick");
+            $$("#insTabs .tab").forEach(function(x){ x.classList.remove("active"); });
+            b.classList.add("active");
+            renderInsights(t.key);
+          });
+          insTabs.appendChild(b);
+        });
+        function renderInsights(cat){
+          insGrid.innerHTML = "";
+          INSIGHTS.filter(function(i){ return cat === "all" || i.cat === cat; }).forEach(function(i){
+            var d = document.createElement("article");
+            d.className = "icard";
+            d.innerHTML = '<span class="kind">' + i.kind + '</span><h3>' + i.title + '</h3><p>' + i.text + '</p><span class="date">' + i.date + '</span>';
+            insGrid.appendChild(d);
+          });
+        }
+        renderInsights("all");
+
+        /* ---------- Testimonials ---------- */
+        var qi = 0, quoteTimer = null;
+        var dotsBox = $("#quoteDots");
+        QUOTES.forEach(function(_, idx){
+          var d = document.createElement("button");
+          d.type = "button"; d.className = "dot"; d.setAttribute("aria-label", "Show testimonial " + (idx + 1));
+          d.addEventListener("click", function(){ showQuote(idx); resetQuoteTimer(); });
+          dotsBox.appendChild(d);
+        });
+        function showQuote(idx){
+          qi = (idx + QUOTES.length) % QUOTES.length;
+          $("#quoteText").textContent = QUOTES[qi].text;
+          $("#quoteBy").innerHTML = "<b>" + QUOTES[qi].by + "</b> — " + QUOTES[qi].org;
+          $$("#quoteDots .dot").forEach(function(d, j){ d.classList.toggle("active", j === qi); });
+        }
+        function resetQuoteTimer(){ clearInterval(quoteTimer); quoteTimer = setInterval(function(){ showQuote(qi + 1); }, 7000); }
+        $("#quotePrev").addEventListener("click", function(){ showQuote(qi - 1); resetQuoteTimer(); });
+        $("#quoteNext").addEventListener("click", function(){ showQuote(qi + 1); resetQuoteTimer(); });
+        showQuote(0); resetQuoteTimer();
+
+        /* ---------- FAQ plus/minus ---------- */
+        $$(".faq-item").forEach(function(item){
+          item.addEventListener("toggle", function(){
+            item.querySelector(".plus").textContent = item.open ? "−" : "+";
+            if (item.open) sfx("tick");
+          });
+        });
+
+        /* ---------- Site search ---------- */
+        var overlay = $("#searchOverlay"), siteSearch = $("#siteSearch"), searchResults = $("#searchResults");
+        var SEARCH_INDEX = [];
+        PRACTICES.forEach(function(p){ SEARCH_INDEX.push({ kind:"Practice Area", title:p.name, text:p.plain, href:"#practice", page:"practice", svc:p.key }); });
+        ATTORNEYS.forEach(function(a){ SEARCH_INDEX.push({ kind:"Attorney", title:a.name + " — " + a.practiceName, text:a.role + " · " + a.office, href:"#attorneys", page:"attorneys", att:a.id }); });
+        INSIGHTS.forEach(function(i){ SEARCH_INDEX.push({ kind:i.kind, title:i.title, text:i.date, href:"#insights", page:"insights" }); });
+        SEARCH_INDEX.push({ kind:"Page", title:"Results — verdicts & outcomes", text:"Selected outcomes with figures", href:"#results", page:"results" });
+        SEARCH_INDEX.push({ kind:"Page", title:"Offices & opening hours", text:"London · New York · Singapore", href:"#contact", page:"contact" });
+        SEARCH_INDEX.push({ kind:"Page", title:"Book a free consultation", text:"Intake form — answered within one business day", href:"#contact", page:"contact" });
+        SEARCH_INDEX.push({ kind:"Page", title:"FAQ — fees, timing, confidentiality", text:"Before you ask", href:"#faq", page:"faq" });
+
+        function renderSearch(q){
+          var query = (q || "").trim().toLowerCase();
+          var list = SEARCH_INDEX.filter(function(e){
+            return !query || (e.title + " " + e.text + " " + e.kind).toLowerCase().indexOf(query) > -1;
+          }).slice(0, 8);
+          searchResults.innerHTML = "";
+          if (!list.length){
+            searchResults.innerHTML = '<p class="search-empty">Nothing matches “' + esc(query) + '”. Try a practice area (“disputes”), a surname, or “consultation”.</p>';
+            return;
+          }
+          list.forEach(function(e){
+            var a = document.createElement("a");
+            a.href = e.href;
+            a.innerHTML = '<span class="kind">' + e.kind + '</span><span class="ttl">' + e.title + '</span><span style="color:var(--on-dark-muted);font-size:.88rem">' + e.text + '</span>';
+            a.addEventListener("click", function(ev){
+              ev.preventDefault(); ev.stopPropagation();
+              closeSearch();
+              if (e.svc){
+                var pr = null;
+                PRACTICES.forEach(function(x){ if (x.key === e.svc) pr = x; });
+                if (pr){ openService(pr); return; }
+              }
+              if (e.att){ var at = attorneyById[e.att]; if (at){ openAttorney(at); return; } }
+              goPage(e.page || "home");
+            });
+            searchResults.appendChild(a);
+          });
+        }
+        function openSearch(){ sfx("pop"); overlay.classList.add("open"); document.body.style.overflow = "hidden"; renderSearch(""); setTimeout(function(){ siteSearch.focus(); }, 60); }
+        function closeSearch(){ overlay.classList.remove("open"); document.body.style.overflow = ""; }
+        $("#searchOpen").addEventListener("click", openSearch);
+        $("#searchClose").addEventListener("click", closeSearch);
+        siteSearch.addEventListener("input", function(){ renderSearch(siteSearch.value); });
+
+        /* ---------- Intake form ---------- */
+        var form = $("#intakeForm");
+        function validateField(field){
+          var input = field.querySelector("input, select, textarea");
+          var val = (input.value || "").trim();
+          var ok = val.length > 0;
+          var type = field.dataset.type;
+          if (ok && type === "email") ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+          if (ok && type === "phone") ok = val.replace(/[^\d]/g, "").length >= 7;
+          if (ok && input.tagName === "TEXTAREA") ok = val.length >= 20;
+          field.classList.toggle("invalid", !ok);
+          return ok;
+        }
+        $$("#intakeForm .field[data-req]").forEach(function(field){
+          var input = field.querySelector("input, select, textarea");
+          input.addEventListener("blur", function(){ if (field.classList.contains("invalid") || input.value) validateField(field); });
+          input.addEventListener("input", function(){ if (field.classList.contains("invalid")) validateField(field); });
+        });
+        form.addEventListener("submit", function(e){
+          e.preventDefault();
+          var fields = $$("#intakeForm .field[data-req]");
+          var allOk = true, firstBad = null;
+          fields.forEach(function(f){ if (!validateField(f)){ allOk = false; if (!firstBad) firstBad = f; } });
+          if (!allOk){ firstBad.querySelector("input, select, textarea").focus(); toast("Please complete the highlighted fields."); return; }
+          var first = $("#fFirst").value.trim(), matter = $("#fMatter").value, office = $("#fOffice").value;
+          var ref = "VL-2026-" + Math.floor(1000 + Math.random() * 9000);
+          $("#refCode").textContent = "Your reference: " + ref;
+          $("#successDetail").textContent = "Thank you, " + first + ". Your " + matter + " enquiry for the " + office + " office has been recorded with reference " + ref + ". A partner will reply within one business day.";
+          form.style.display = "none";
+          var s = $("#formSuccess"); s.style.display = "block"; s.focus();
+        });
+        $("#formAgain").addEventListener("click", function(){
+          form.reset();
+          $$("#intakeForm .field").forEach(function(f){ f.classList.remove("invalid"); });
+          $("#formSuccess").style.display = "none";
+          form.style.display = "block";
+          $("#fFirst").focus();
+        });
+
+        /* ---------- Subscribe ---------- */
+        $("#subscribeForm").addEventListener("submit", function(e){
+          e.preventDefault();
+          var v = $("#subEmail").value.trim();
+          var msg = $("#subMsg");
+          msg.style.display = "block";
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ msg.textContent = "Please enter a valid email address."; return; }
+          msg.textContent = "Subscribed — the next Insights email will reach " + v + ". (Demo: nothing was sent.)";
+          $("#subEmail").value = "";
+        });
+
+        /* ---------- Chatbot ---------- */
+        var chatPanel = $("#chatPanel"), chatMsgs = $("#chatMsgs"), chatInput = $("#chatInput"), chatFab = $("#chatFab"), chatSeeded = false;
+        function toggleChat(open){
+          var willOpen = typeof open === "boolean" ? open : !chatPanel.classList.contains("open");
+          if (willOpen) sfx("pop");
+          chatPanel.classList.toggle("open", willOpen);
+          chatFab.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          if (willOpen && !chatSeeded){
+            chatSeeded = true;
+            addChatMsg("bot", "Hello — I'm the Veritas assistant. I answer from this site: the free consultation, fees, practice areas, the lawyers, offices and opening hours. What would you like to know?");
+            renderChatChips();
+          }
+          if (willOpen) setTimeout(function(){ chatInput.focus(); }, 60);
+        }
+        function addChatMsg(who, html){
+          var d = document.createElement("div");
+          d.className = "chat-msg " + who;
+          d.innerHTML = html;
+          chatMsgs.appendChild(d);
+          chatMsgs.scrollTop = chatMsgs.scrollHeight;
+        }
+        var CHAT_CHIPS = ["Free consultation", "What does it cost?", "Practice areas", "Offices & hours", "Crisis line"];
+        function renderChatChips(){
+          var box = $("#chatChips"); box.innerHTML = "";
+          CHAT_CHIPS.forEach(function(c){
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "chat-chip"; b.textContent = c;
+            b.addEventListener("click", function(){ askChat(c); });
+            box.appendChild(b);
+          });
+        }
+        var CHAT_RULES = [
+          { k:["crisis","urgent","emergency","arrest"], a:'For a genuine crisis, call the 24-hour line now: <a href="tel:+442033210700">+44 20 3321 7000</a> — you reach the duty partner directly, any hour.' },
+          { k:["free","consult","book","appointment","evaluation"], a:'The first consultation is free and confidential — up to 30 minutes, by phone, video or in person, and a partner replies within one business day. <a href="#contact" data-nav="contact">Go to the consultation form →</a>' },
+          { k:["cost","fee","price","charge","pay"], a:"Fees are agreed before work begins: fixed fees wherever the work can be scoped (most private wealth, real estate and employment matters), and a written estimate with staged caps for disputes. You will never receive an invoice you were not warned about." },
+          { k:["office","hour","open","where","location","london","new york","singapore"], a:'Three offices: London — 14 Lincoln\'s Inn Fields (Mon–Fri 8:30am–6:30pm), New York — 437 Madison Avenue (9am–6pm), Singapore — 8 Marina Boulevard (9am–6:30pm). Full details are on the <a href="#contact" data-nav="contact">Contact page</a>.' },
+          { k:["practice","service","area","dispute","corporate","deal","will","trust","property","real estate","employment","job","technology"], a:'We work in six areas, each with its own page: Disputes &amp; Litigation, Corporate &amp; M&amp;A, Private Wealth &amp; Capital, Real Estate, Employment &amp; Workplace, and Innovation &amp; Technology. <a href="#practice" data-nav="practice">See the practice areas →</a>' },
+          { k:["lawyer","attorney","partner","team","who"], a:'Eight lawyers, and every matter is partner-led — Eleanor Vance (Disputes), Marcus Hale (Corporate), Priya Shah (Private Wealth), Sofia Marchetti (Innovation &amp; Technology) and four more. <a href="#attorneys" data-nav="attorneys">Meet the attorneys →</a>' },
+          { k:["result","win","won","outcome"], a:'Recent results: a US$2.4bn acquisition closed, an US$860m arbitral award set aside, a £310m portfolio refinancing, and an employment claim dismissed in full. <a href="#results" data-nav="results">See the results →</a>' },
+          { k:["confidential","privac","privilege"], a:"Yes — everything you tell us is protected by legal professional privilege from the first conversation, even if you never instruct us." },
+          { k:["quickly","hear back","reply","respond","long"], a:"Every enquiry is answered by a lawyer within one business day. For anything urgent, the crisis line is answered 24 hours a day: +44 20 3321 7000." },
+          { k:["hello","hi","hey"], a:"Hello. Ask me about the free consultation, fees, a practice area, a lawyer, or office hours — or tap a suggestion below the messages." }
+        ];
+        function askChat(text){
+          var q = (text || "").trim();
+          if (!q) return;
+          addChatMsg("user", esc(q));
+          chatInput.value = "";
+          var low = q.toLowerCase(), answer = null;
+          for (var i = 0; i < CHAT_RULES.length && !answer; i++){
+            for (var j = 0; j < CHAT_RULES[i].k.length; j++){
+              if (low.indexOf(CHAT_RULES[i].k[j]) > -1){ answer = CHAT_RULES[i].a; break; }
+            }
+          }
+          if (!answer) answer = 'I answer only from this site, and I don\'t have that yet. Try fees, the free consultation, a practice area, a lawyer, or office hours — or go to the <a href="#contact" data-nav="contact">Contact page</a> and a partner will reply within one business day.';
+          setTimeout(function(){ addChatMsg("bot", answer); }, 250);
+        }
+        chatFab.addEventListener("click", function(){ toggleChat(); });
+        $("#chatClose").addEventListener("click", function(){ toggleChat(false); });
+        $("#chatForm").addEventListener("submit", function(e){ e.preventDefault(); askChat(chatInput.value); });
+      })();
+    </script>
+  </body>
+</html>
