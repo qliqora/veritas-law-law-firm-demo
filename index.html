@@ -454,7 +454,13 @@
 
       @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.btn,.toast{transition:none}.chat-fab,.chat-fab::after{animation:none}}
     </style>
-  </head>
+  <style>/*resp-fix-2026-12-12*/
+
+html,body{overflow-x:clip!important}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr!important;gap:22px}.subscribe-row{flex-wrap:wrap}.subscribe-row input{min-width:0;flex:1 1 160px}}
+
+</style>
+</head>
   <body class="gated">
 
     <!-- ENTRANCE GATE -->
